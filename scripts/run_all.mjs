@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * UNIFIED FROZEN-REFEREE VERIFICATION RUNNER
- * Executes all 5 campaigns of zeta-proportion-foundry, verifies every exact theorem,
+ * Executes all 9 campaigns of zeta-proportion-foundry, verifies every exact theorem,
  * statistical referee check, and outer-wall obstruction, and writes the machine-readable
  * receipt to receipts/latest_verification.json.
  *
@@ -19,6 +19,10 @@ import { runCampaign2 } from "../src/campaign2_przz_multipiece_mollifier.mjs";
 import { runCampaign3 } from "../src/campaign3_dedekind_erh_class_number.mjs";
 import { runCampaign4 } from "../src/campaign4_nonabelian_artin_s3_langlands.mjs";
 import { runCampaign5 } from "../src/campaign5_zero_density_and_prime_gap_cascade.mjs";
+import { runCampaign6 } from "../src/campaign6_przz_kpiece_optimization.mjs";
+import { runCampaign7 } from "../src/campaign7_bcy_higher_degree_mollifier.mjs";
+import { runCampaign8 } from "../src/campaign8_pair_correlation_hilbert_bounds.mjs";
+import { runCampaign9 } from "../src/campaign9_triple_correlation_simplex_wall.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -29,11 +33,15 @@ const runners = [
   runCampaign2,
   runCampaign3,
   runCampaign4,
-  runCampaign5
+  runCampaign5,
+  runCampaign6,
+  runCampaign7,
+  runCampaign8,
+  runCampaign9
 ];
 
 console.log("========================================================================");
-console.log("  ZETA-PROPORTION-FOUNDRY — FROZEN-REFEREE 5-CAMPAIGN VERIFICATION");
+console.log("  ZETA-PROPORTION-FOUNDRY — FROZEN-REFEREE 9-CAMPAIGN VERIFICATION");
 console.log(`  Referee Hash: ${REFEREE_HASH} | Node ${process.version}`);
 console.log("========================================================================");
 

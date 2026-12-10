@@ -1,4 +1,4 @@
-name: Verify All 5 Campaigns
+name: Verify All 9 Campaigns
 
 on:
   push:
@@ -21,5 +21,5 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Execute frozen-referee 5-campaign verification
-        run: node scripts/run_all.mjs
+      - name: Execute unit tests and frozen-referee 9-campaign verification
+        run: npm test

@@ -4,7 +4,7 @@ title: "zeta-proportion-foundry: Variational Mollifier Obstructions, Dedekind ER
 type: software
 authors:
   - alias: macxman
-version: 1.0.0
+version: 5.0.0
 date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/MacxMan/zeta-proportion-foundry"
@@ -12,6 +12,10 @@ keywords:
   - analytic number theory
   - critical-line zero proportion
   - Levinson-Conrey mollifier
+  - PRZZ multipiece mollifier
+  - Montgomery pair correlation
+  - Rudnick-Sarnak triple correlation
+  - Hilbert-space extremal problem
   - Dedekind zeta function
   - Artin L-function
   - Langlands reciprocity

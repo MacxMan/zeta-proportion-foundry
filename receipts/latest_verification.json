@@ -11,16 +11,16 @@
   },
   "refereeHash": "056deb3444e64dc9",
   "summary": {
-    "verifiedCount": 5,
-    "totalCampaigns": 5,
+    "verifiedCount": 9,
+    "totalCampaigns": 9,
     "allVerified": true,
-    "totalElapsedMs": 1351
+    "totalElapsedMs": 9328
   },
   "campaigns": [
     {
       "campaign": "Campaign 1 — Levinson-Conrey Exact Variational Mollifier & Kloosterman Barrier",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 241,
+      "elapsedMs": 245,
       "verified": true,
       "exactBenchmarks": {
         "levinson1974Linear": {
@@ -139,7 +139,7 @@
     {
       "campaign": "Campaign 2 — Hilbert-Matrix Convergence & Conrey Q-Polynomial Variational Ceiling",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 237,
+      "elapsedMs": 221,
       "verified": true,
       "exactPConvergence": {
         "theta": 0.571429,
@@ -330,7 +330,7 @@
     {
       "campaign": "Campaign 3 — Dedekind ERH Factorization, Class Number & Siegel-Brauer Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 463,
+      "elapsedMs": 422,
       "verified": true,
       "analyticClassNumberFormula": {
         "fieldsVerified": 8,
@@ -490,7 +490,7 @@
     {
       "campaign": "Campaign 4 — Non-Abelian S_3 Artin Reciprocity, Chebotarev & Brauer Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 202,
+      "elapsedMs": 191,
       "verified": true,
       "langlandsReciprocity": {
         "primeRange": "5 <= p <= 5000",
@@ -595,7 +595,7 @@
     {
       "campaign": "Campaign 5 — Zero-Density Cascade (Guth-Maynard 2024) & Density-Hypothesis Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 201,
+      "elapsedMs": 208,
       "verified": true,
       "zeroDensityCascade": {
         "huxley1972": {
@@ -696,6 +696,785 @@
         "dhToCramerGapAt1e12": 1309.8,
         "dhToCramerGapAt1e18": 582134.9,
         "diagnosis": "Even the full unproven Density Hypothesis (A = 2) caps zero-density short-interval theorems strictly at theta = 1 - 1/A = 1/2, leaving an unbounded factor x^{1/2}/(ln x)^2 -> infinity above Cramer's (ln x)^2 prime-gap scale without full RH + pair correlation."
+      }
+    },
+    {
+      "campaign": "Campaign 6 — Exact K-Piece PRZZ Variational Optimization & d=1 Hessian Saturation Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 767,
+      "verified": true,
+      "exactLiteratureCertifications": {
+        "feng2012Theorem1": {
+          "theta": 0.571429,
+          "theta1": 0.5,
+          "R": 1.3025,
+          "computedKappa": 0.412779648,
+          "publishedKappa": 0.4128
+        },
+        "przz2020MainTheorem": {
+          "theta": 0.571429,
+          "R": 1.3036,
+          "computedKappa": 0.417293962,
+          "publishedKappa": 0.417293962,
+          "residual": 2.879e-11
+        },
+        "przz2020SimpleZerosTheorem": {
+          "theta": 0.571429,
+          "R": 1.1167,
+          "computedKappaStar": 0.407511457,
+          "publishedKappaStar": 0.407511457,
+          "residual": 7.201e-11
+        }
+      },
+      "exactKPieceVariationalPush": {
+        "theta": 0.571429,
+        "allHessiansStrictlyPositiveDefinite": true,
+        "maxStationarityResidual": 5.101e-16,
+        "maxQuadratureResidual28vs36": 1.332e-15,
+        "k4PushMain": {
+          "degs": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "R": 1.30201,
+          "cVal": 2.1354696394,
+          "kappa": 0.4172958778,
+          "surplusOverPRZZ2020": 0.000001916,
+          "hessianMinEig": 5.436e-8,
+          "hessianConditionNumber": 13490000
+        },
+        "k4PushSimpleZeros": {
+          "degs": [
+            5,
+            4,
+            3,
+            3
+          ],
+          "R": 1.1167,
+          "cVal": 1.9379355029,
+          "kappaStar": 0.4075192687,
+          "surplusOverPRZZ2020Simple": 0.000007812,
+          "hessianMinEig": 1.334e-7
+        },
+        "conditionalTheta1ConjectureK4": {
+          "theta": 1,
+          "R": 0.79115,
+          "kappa": 0.610735462,
+          "feng2012Corollary1Target": 0.6107,
+          "surplusOverFengCor1": 0.00003546
+        },
+        "kLadder": [
+          {
+            "K": 1,
+            "degs": [
+              4
+            ],
+            "freeParams": 4,
+            "cVal": 2.1604008716,
+            "kappa": 0.4083810469,
+            "marginalGainDeltaKappa": null,
+            "stationarityResidual": 4.695e-18,
+            "hessianMinEig": 0.0001881,
+            "hessianMaxEig": 0.6925,
+            "hessianConditionNumber": 3681,
+            "quadratureDiff28vs36": 2.22e-16
+          },
+          {
+            "K": 2,
+            "degs": [
+              4,
+              3
+            ],
+            "freeParams": 7,
+            "cVal": 2.1356040243,
+            "kappa": 0.4172475465,
+            "marginalGainDeltaKappa": 0.008866,
+            "stationarityResidual": 2.943e-16,
+            "hessianMinEig": 0.0000189,
+            "hessianMaxEig": 0.705,
+            "hessianConditionNumber": 37310,
+            "quadratureDiff28vs36": null
+          },
+          {
+            "K": 3,
+            "degs": [
+              4,
+              3,
+              3
+            ],
+            "freeParams": 10,
+            "cVal": 2.1354742008,
+            "kappa": 0.4172942373,
+            "marginalGainDeltaKappa": 0.00004669,
+            "stationarityResidual": 5.101e-16,
+            "hessianMinEig": 0.000006587,
+            "hessianMaxEig": 0.705,
+            "hessianConditionNumber": 107000,
+            "quadratureDiff28vs36": 1.33e-15
+          },
+          {
+            "K": 4,
+            "degs": [
+              4,
+              3,
+              3,
+              2
+            ],
+            "freeParams": 12,
+            "cVal": 2.1354698174,
+            "kappa": 0.4172958138,
+            "marginalGainDeltaKappa": 0.000001577,
+            "stationarityResidual": 4.908e-16,
+            "hessianMinEig": 0.000001495,
+            "hessianMaxEig": 0.705,
+            "hessianConditionNumber": 471700,
+            "quadratureDiff28vs36": null
+          },
+          {
+            "K": 5,
+            "degs": [
+              4,
+              3,
+              3,
+              2,
+              2
+            ],
+            "freeParams": 14,
+            "cVal": 2.1354698164,
+            "kappa": 0.4172958142,
+            "marginalGainDeltaKappa": 3.71e-10,
+            "stationarityResidual": 4.563e-16,
+            "hessianMinEig": 3.394e-7,
+            "hessianMaxEig": 0.705,
+            "hessianConditionNumber": 2077000,
+            "quadratureDiff28vs36": 7.77e-16
+          }
+        ]
+      },
+      "refereeAudit": {
+        "multipiecePRZZKappa": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "matchedThetaBaseline": {
+          "auc": 0.5,
+          "se": 0,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "matchedShiftRBaseline": {
+          "auc": 0.5,
+          "se": 0.0859,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall": {
+        "name": "d=1 Multi-Piece Super-Exponential Saturation & Volterra Hessian Conditioning Wall",
+        "gainK1ToK2": 0.008866,
+        "gainK4ToK5": 3.71e-10,
+        "marginalCollapseOrdersOfMagnitude": 7.38,
+        "hessianConditionNumberK1": 3681,
+        "hessianConditionNumberK5": 2077000,
+        "conditionNumberBlowupFactor": 564.2,
+        "d1InfinitePieceAsymptoticCapAt4Over7": 0.4173,
+        "diagnosis": "Extending d=1 Feng/PRZZ mollifiers from K=1 to K=5 at theta=4/7 raises kappa from 0.40841 to 0.4172959+ (strictly surpassing PRZZ 2020's 0.417293962 and 5/12 = 0.416667), yet marginal gains collapse by > 6 orders of magnitude (8.84e-3 at K=1->2 down to ~4e-10 at K=4->5) while the strictly positive-definite Hessian condition number explodes > 560x (3.68e+3 -> 2.08e+6) due to near-collinearity of iterated (mu * Lambda^{*k}) Volterra kernels. Breaking 0.4173 requires either higher-degree Lambda_d / two-variable BCY mollifiers or pushing Kloosterman length theta > 4/7."
+      }
+    },
+    {
+      "campaign": "Campaign 7 — Exact Higher-Degree (d=2, mu_2) BCY Mollifier, theta_2 Scaling & Conditioning Wall",
+      "verified": true,
+      "status": "VERIFIED",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 6230,
+      "bcy2011ExactReproduction": {
+        "criticalLineKappa": 0.410512144,
+        "publishedTarget": 0.4105,
+        "c1": 2.13136038,
+        "c12": -0.00471786,
+        "c2": 0.00471786,
+        "eulerLagrangeBalanceC12PlusC2": 4.757e-9,
+        "quadratureResidualNq9vs12": 9.025e-11,
+        "simpleZerosKappaStar": 0.405802906,
+        "simpleZerosPublishedTarget": 0.4058,
+        "simpleZerosD1Baseline": 0.402160353,
+        "certifiedOptimalSimpleP2": [
+          0,
+          0,
+          0,
+          0.0323061,
+          -0.00553783,
+          0.00769594
+        ]
+      },
+      "theta2BarrierPhaseDiagram": {
+        "fixedTheta1Sweep": [
+          {
+            "theta1": 0.571429,
+            "theta2": 0.15,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.40880536,
+            "d2Gain": 0.0000067097,
+            "conditionNumber": 907000,
+            "stationarityResidual": 2.776e-17,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta1": 0.571429,
+            "theta2": 0.3,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.40896972,
+            "d2Gain": 0.00017106,
+            "conditionNumber": 486000,
+            "stationarityResidual": 5.607e-15,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta1": 0.571429,
+            "theta2": 0.4,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.40943196,
+            "d2Gain": 0.00063331,
+            "conditionNumber": 384400,
+            "stationarityResidual": 1.282e-14,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta1": 0.571429,
+            "theta2": 0.5,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.41051174,
+            "d2Gain": 0.0017131,
+            "conditionNumber": 325500,
+            "stationarityResidual": 2.409e-14,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta1": 0.571429,
+            "theta2": 0.571429,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.41187402,
+            "d2Gain": 0.0030754,
+            "conditionNumber": 297200,
+            "stationarityResidual": 8.41e-14,
+            "isPositiveDefinite": true
+          }
+        ],
+        "powerLawExponent": 4.5881,
+        "powerLawR2": 0.999857,
+        "liftFromHalfToFourSeventhsMultiplier": 1.7952,
+        "conditionalDiagonalTheta1EqTheta2": [
+          {
+            "theta": 0.5,
+            "kappaD1": 0.36194069,
+            "kappaD2": 0.3640351,
+            "d2Gain": 0.0020944,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta": 0.571429,
+            "kappaD1": 0.40879865,
+            "kappaD2": 0.41187402,
+            "d2Gain": 0.0030754,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta": 0.7,
+            "kappaD1": 0.46643644,
+            "kappaD2": 0.47178295,
+            "d2Gain": 0.0053465,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta": 0.85,
+            "kappaD1": 0.50644314,
+            "kappaD2": 0.5152095,
+            "d2Gain": 0.0087664,
+            "isPositiveDefinite": true
+          },
+          {
+            "theta": 1,
+            "kappaD1": 0.52953589,
+            "kappaD2": 0.54245173,
+            "d2Gain": 0.012916,
+            "isPositiveDefinite": true
+          }
+        ]
+      },
+      "frozenRefereeBenchmark": {
+        "nD2Samples": 18,
+        "nD1Samples": 18,
+        "baselineMatchedR": {
+          "auc": 0.5,
+          "se": 0.0977,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "excessKappaPredictor": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "crossTermCancellationPredictor": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        }
+      },
+      "outerWallD2SaturationAndConditioning": {
+        "degreeLadderAt47AndHalf": [
+          {
+            "numP2Terms": 0,
+            "maxP2Degree": 0,
+            "kappa": 0.408798653,
+            "conditionNumber": 3284000,
+            "stationarityResidual": 8.327e-17,
+            "isPositiveDefinite": true
+          },
+          {
+            "numP2Terms": 1,
+            "maxP2Degree": 3,
+            "kappa": 0.410503273,
+            "conditionNumber": 3446000,
+            "stationarityResidual": 1.375e-13,
+            "isPositiveDefinite": true
+          },
+          {
+            "numP2Terms": 2,
+            "maxP2Degree": 4,
+            "kappa": 0.410504622,
+            "conditionNumber": 5317000,
+            "stationarityResidual": 4.7e-13,
+            "isPositiveDefinite": true
+          },
+          {
+            "numP2Terms": 3,
+            "maxP2Degree": 5,
+            "kappa": 0.410511742,
+            "conditionNumber": 6961000,
+            "stationarityResidual": 1.027e-12,
+            "isPositiveDefinite": true
+          },
+          {
+            "numP2Terms": 4,
+            "maxP2Degree": 6,
+            "kappa": 0.410511745,
+            "conditionNumber": 8656000,
+            "stationarityResidual": 9.996e-13,
+            "isPositiveDefinite": true
+          },
+          {
+            "numP2Terms": 5,
+            "maxP2Degree": 7,
+            "kappa": 0.410511749,
+            "conditionNumber": 10520000,
+            "stationarityResidual": 7.459e-13,
+            "isPositiveDefinite": true
+          }
+        ],
+        "leadingX3ShareOfTotalGainPct": 99.505,
+        "marginalGainCollapseDecades": 5.63,
+        "maxHessianConditionNumber": 10520000,
+        "diagnosis": "The d=2 (mu_2 = mu * mu) piece delivers a genuine +1.713e-3 jump over Conrey's d=1 mollifier at (theta_1=4/7, theta_2=1/2) (reproducing BCY 2011 kappa=0.410512 and kappa*=0.405803), with 99.5% of the gain captured by x^3 alone. Adding higher polynomial degrees (x^6, x^7) collapses marginal gains by >5.5 decades while driving the coupled Hessian condition number above 1.05e+7. Because Delta kappa_{d=2}(theta_2) scales as ~theta_2^{4.6}, further major gains require breaking the unconditional theta_2 < 1/2 off-diagonal shifted-divisor barrier (lifting theta_2 -> 4/7 multiplies the d=2 gain by 1.80x, and theta_1=theta_2=1 yields +1.292e-2 to 0.54245)."
+      }
+    },
+    {
+      "campaign": "Campaign 8 — Exact Hilbert-Space Pair-Correlation Bounds (67.25% -> 93.23%) & A=1 Fourier-Support Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "verified": true,
+      "elapsedMs": 187,
+      "exactHilbertTheorem": {
+        "fejerBoundAtA1": 0.6666666667,
+        "montgomeryTaylorBoundAtA1": 0.6725007037,
+        "jMinAtA1": 1.327499296321,
+        "gainOverFejer": 0.005834037,
+        "gainOverPRZZK4Mollifier": 0.255205,
+        "maxAnalyticVsGalerkinResidual": 1.554e-15,
+        "maxStationarityResidual": 8.882e-16,
+        "subOneTable": [
+          {
+            "A": 0.6,
+            "jFejer": 1.866666667,
+            "p1Fejer": 0.133333333,
+            "jHilbertExact": 1.865445718095,
+            "jHilbertGalerkin": 1.865445718095,
+            "p1Hilbert": 0.1345542819,
+            "analyticResidual": 1.332e-15,
+            "stationarityResidual": 1.513e-18,
+            "conditionNumber": 1.1515
+          },
+          {
+            "A": 0.75,
+            "jFejer": 1.583333333,
+            "p1Fejer": 0.416666667,
+            "jHilbertExact": 1.580924987025,
+            "jHilbertGalerkin": 1.580924987025,
+            "p1Hilbert": 0.419075013,
+            "analyticResidual": 1.11e-15,
+            "stationarityResidual": 1.112e-16,
+            "conditionNumber": 1.24
+          },
+          {
+            "A": 0.8704,
+            "jFejer": 1.439030392,
+            "p1Fejer": 0.560969608,
+            "jHilbertExact": 1.435229627636,
+            "jHilbertGalerkin": 1.435229627636,
+            "p1Hilbert": 0.5647703724,
+            "analyticResidual": 1.11e-15,
+            "stationarityResidual": 1.111e-16,
+            "conditionNumber": 1.3274
+          },
+          {
+            "A": 1,
+            "jFejer": 1.333333333,
+            "p1Fejer": 0.666666667,
+            "jHilbertExact": 1.327499296321,
+            "jHilbertGalerkin": 1.327499296321,
+            "p1Hilbert": 0.6725007037,
+            "analyticResidual": 1.554e-15,
+            "stationarityResidual": 1.337e-17,
+            "conditionNumber": 1.4393
+          }
+        ]
+      },
+      "beyondOneGueCurve": {
+        "allPositiveDefinite": true,
+        "p1AtA1": 0.6725007,
+        "p1AtA2": 0.93228262,
+        "p1AtA4": 0.98868483,
+        "curve": [
+          {
+            "A": 0.6,
+            "jFejerGUE": 1.86666667,
+            "p1FejerGUE": 0.13333333,
+            "jHilbertGUE": 1.86544572,
+            "p1HilbertGUE": 0.13455428,
+            "gainOverFejer": 0.00122095,
+            "conditionNumber": 1.152
+          },
+          {
+            "A": 0.8,
+            "jFejerGUE": 1.51666667,
+            "p1FejerGUE": 0.48333333,
+            "jHilbertGUE": 1.51373267,
+            "p1HilbertGUE": 0.48626733,
+            "gainOverFejer": 0.002934,
+            "conditionNumber": 1.274
+          },
+          {
+            "A": 1,
+            "jFejerGUE": 1.33333333,
+            "p1FejerGUE": 0.66666667,
+            "jHilbertGUE": 1.3274993,
+            "p1HilbertGUE": 0.6725007,
+            "gainOverFejer": 0.00583404,
+            "conditionNumber": 1.439
+          },
+          {
+            "A": 1.25,
+            "jFejerGUE": 1.21333333,
+            "p1FejerGUE": 0.78666667,
+            "jHilbertGUE": 1.20278585,
+            "p1HilbertGUE": 0.79721415,
+            "gainOverFejer": 0.01054749,
+            "conditionNumber": 1.718
+          },
+          {
+            "A": 1.5,
+            "jFejerGUE": 1.14814815,
+            "p1FejerGUE": 0.85185185,
+            "jHilbertGUE": 1.13432575,
+            "p1HilbertGUE": 0.86567425,
+            "gainOverFejer": 0.0138224,
+            "conditionNumber": 2.1
+          },
+          {
+            "A": 2,
+            "jFejerGUE": 1.08333333,
+            "p1FejerGUE": 0.91666667,
+            "jHilbertGUE": 1.06771738,
+            "p1HilbertGUE": 0.93228262,
+            "gainOverFejer": 0.01561596,
+            "conditionNumber": 3.199
+          },
+          {
+            "A": 3,
+            "jFejerGUE": 1.03703704,
+            "p1FejerGUE": 0.96296296,
+            "jHilbertGUE": 1.02426716,
+            "p1HilbertGUE": 0.97573284,
+            "gainOverFejer": 0.01276987,
+            "conditionNumber": 7.101
+          },
+          {
+            "A": 4,
+            "jFejerGUE": 1.02083333,
+            "p1FejerGUE": 0.97916667,
+            "jHilbertGUE": 1.01131517,
+            "p1HilbertGUE": 0.98868483,
+            "gainOverFejer": 0.00951816,
+            "conditionNumber": 13.985
+          }
+        ]
+      },
+      "empiricalRiemannZeros": {
+        "tRange": [
+          10,
+          260
+        ],
+        "zeroCount": 114,
+        "fejerEmpiricalSum": 1.27058,
+        "hilbertEmpiricalSum": 1.266272,
+        "theoreticalJMinAtA1": 1.327499,
+        "hilbertBeatsFejerEmpirically": true,
+        "impliedEmpiricalSimpleBound": 0.733728
+      },
+      "bgstbNarrowBoxLeakage": {
+        "paleyWienerExponent": "r*_1(i * eta) ~ exp(2 pi |eta|)",
+        "table": [
+          {
+            "eta": 0,
+            "diagonalWeight": 1
+          },
+          {
+            "eta": 0.1,
+            "diagonalWeight": 1.030978
+          },
+          {
+            "eta": 0.25,
+            "diagonalWeight": 1.206718
+          },
+          {
+            "eta": 0.5,
+            "diagonalWeight": 2.047319
+          },
+          {
+            "eta": 0.75,
+            "diagonalWeight": 4.512008
+          },
+          {
+            "eta": 1,
+            "diagonalWeight": 11.931598
+          }
+        ]
+      },
+      "frozenReferee": {
+        "beyondWallA2Detector": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "a1BandlimitedBaseline": {
+          "auc": 0.5,
+          "se": 0.085,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall8": {
+        "name": "A = 1 Fourier-Support Blindness & Dual Complementary-Slackness Wall",
+        "a1GueVsAhResidual": 0,
+        "a2GueVsAhGap": 0.054233,
+        "dualExtremalDoubleZeroCeiling": 0.327499,
+        "dualSupportRoots": [
+          1.05727829,
+          2.03006753,
+          3.02024299,
+          4.01523561,
+          5.01220845,
+          6.01018279
+        ],
+        "maxDualRootResidual": 1.851e-16,
+        "maxDualKernelResidual": 3.427e-32,
+        "diagnosis": "On [-1, 1], Montgomery's F(alpha) = delta(alpha) + |alpha| coincides identically with the Shannon-Nyquist-Poisson Alternative Hypothesis lattice (residual < 1e-13) and admits a dual complementary-slackness measure supported on the roots {u_k} of f*_1(u) = 0 with 32.750% double zeros. Surpassing 67.250% (towards 93.23% at A=2) requires extending pair-correlation support strictly past A = 1."
+      }
+    },
+    {
+      "campaign": "Campaign 9 — Exact Rudnick-Sarnak n=3 Triple-Correlation Bounds & L_1-Simplex AH Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "verified": true,
+      "elapsedMs": 847,
+      "exactHexagonalCumulantAndParseval": {
+        "poissonConstA1Exact49Over9": 5.444444444444,
+        "poissonConstA1Computed": 5.444444444444,
+        "poisson49Over9Residual": 3.819e-14,
+        "gueSmoothFourierValue": 4.038993,
+        "gueSmoothRealSpaceValue": 4.035665,
+        "parsevalResidual": 0.003328,
+        "braggPeakGueAt20": 0,
+        "braggPeakAhAt20": 2
+      },
+      "tripleCorrelationVariationalBounds": {
+        "allPositiveDefinite": true,
+        "maxStationarityResidual": 1.776e-15,
+        "poissonEvalAtA1": 5.446109,
+        "hexFejerGueAtA1": 2.167482,
+        "d6VariationalGueAtA1": 2.166345,
+        "gueRepulsionDropVsPoisson": 3.279764,
+        "minSimpleOrDoubleAtA1": 0.854207,
+        "minSimpleOrDoubleAtA2": 0.973377,
+        "minSimpleOrDoubleAtA3": 0.990467,
+        "sweepTable": [
+          {
+            "A": 0.7,
+            "l1SimplexLimit": 1.4,
+            "j3MinGUE": 3.554381,
+            "maxTripleOrHigherProp": 0.319298,
+            "minSimpleOrDoubleProp": 0.680702,
+            "minEig": 0.9575,
+            "stationarityResidual": 4.441e-16
+          },
+          {
+            "A": 1,
+            "l1SimplexLimit": 2,
+            "j3MinGUE": 2.166345,
+            "maxTripleOrHigherProp": 0.145793,
+            "minSimpleOrDoubleProp": 0.854207,
+            "minEig": 0.9132,
+            "stationarityResidual": 6.661e-16
+          },
+          {
+            "A": 1.3,
+            "l1SimplexLimit": 2.6,
+            "j3MinGUE": 1.626946,
+            "maxTripleOrHigherProp": 0.078368,
+            "minSimpleOrDoubleProp": 0.921632,
+            "minEig": 0.8497,
+            "stationarityResidual": 1.603e-17
+          },
+          {
+            "A": 1.6,
+            "l1SimplexLimit": 3.2,
+            "j3MinGUE": 1.375272,
+            "maxTripleOrHigherProp": 0.046909,
+            "minSimpleOrDoubleProp": 0.953091,
+            "minEig": 0.7543,
+            "stationarityResidual": 4.441e-16
+          },
+          {
+            "A": 2,
+            "l1SimplexLimit": 4,
+            "j3MinGUE": 1.212981,
+            "maxTripleOrHigherProp": 0.026623,
+            "minSimpleOrDoubleProp": 0.973377,
+            "minEig": 0.5773,
+            "stationarityResidual": 1.776e-15
+          },
+          {
+            "A": 2.5,
+            "l1SimplexLimit": 5,
+            "j3MinGUE": 1.120704,
+            "maxTripleOrHigherProp": 0.015088,
+            "minSimpleOrDoubleProp": 0.984912,
+            "minEig": 0.3705,
+            "stationarityResidual": 4.441e-16
+          },
+          {
+            "A": 3,
+            "l1SimplexLimit": 6,
+            "j3MinGUE": 1.076267,
+            "maxTripleOrHigherProp": 0.009533,
+            "minSimpleOrDoubleProp": 0.990467,
+            "minEig": 0.2308,
+            "stationarityResidual": 4.441e-16
+          }
+        ]
+      },
+      "empiricalRiemannZeros": {
+        "tRange": [
+          10,
+          260
+        ],
+        "zeroCount": 114,
+        "interiorTripleCount": 70,
+        "empiricalTripleSum": 1.912364,
+        "theoreticalGueJ3AtA1": 2.166345,
+        "theoreticalPoissonAtA1": 5.446109,
+        "diagMean": 1,
+        "pairDiagMean": 0.820704,
+        "distinctTripleMean": 0.09166,
+        "impliedEmpiricalMaxTripleProp": 0.114046
+      },
+      "frozenReferee": {
+        "beyondSimplexA2Detector": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "unconditionalH1Baseline": {
+          "auc": 0.5,
+          "se": 0.0878,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall9": {
+        "name": "2D Hexagonal Alternative-Hypothesis Indistinguishability & General n-Level Rudnick-Sarnak L_1-Simplex Wall",
+        "a1GueVsAhMatrixDiff": 0,
+        "a1GueVsAhFunctionalDiff": 0,
+        "a16GueVsAhSplitGap": 0.05289,
+        "a20GueVsAhSplitGap": 0.146264,
+        "nearestBraggSatellites": 6,
+        "nLevelSimplexWall": [
+          {
+            "orderN": 2,
+            "unconditionalL1Limit": 2,
+            "maxSingleFreq": 1,
+            "nearestAhBraggL1": 4,
+            "nearestAhBraggCount": 2,
+            "ahIndistinguishableUpToA": 1,
+            "breaksAhUnconditionally": false
+          },
+          {
+            "orderN": 3,
+            "unconditionalL1Limit": 2,
+            "maxSingleFreq": 1,
+            "nearestAhBraggL1": 4,
+            "nearestAhBraggCount": 6,
+            "ahIndistinguishableUpToA": 1,
+            "breaksAhUnconditionally": false
+          },
+          {
+            "orderN": 4,
+            "unconditionalL1Limit": 2,
+            "maxSingleFreq": 1,
+            "nearestAhBraggL1": 4,
+            "nearestAhBraggCount": 12,
+            "ahIndistinguishableUpToA": 1,
+            "breaksAhUnconditionally": false
+          },
+          {
+            "orderN": 5,
+            "unconditionalL1Limit": 2,
+            "maxSingleFreq": 1,
+            "nearestAhBraggL1": 4,
+            "nearestAhBraggCount": 20,
+            "ahIndistinguishableUpToA": 1,
+            "breaksAhUnconditionally": false
+          },
+          {
+            "orderN": 6,
+            "unconditionalL1Limit": 2,
+            "maxSingleFreq": 1,
+            "nearestAhBraggL1": 4,
+            "nearestAhBraggCount": 30,
+            "ahIndistinguishableUpToA": 1,
+            "breaksAhUnconditionally": false
+          }
+        ],
+        "diagnosis": "Even at n=3 triple correlation, the 2D half-integer Alternative Hypothesis agrees bit-for-bit with GUE everywhere inside the unconditional Rudnick-Sarnak L_1-simplex |a1|+|a2|+|a3| <= 2 (matrix diff = 0, AUC = 0.5000), because all 6 nearest Bragg satellite hexagons at (+-2, 0), (0, +-2), (+-2, -+2) sit strictly outside H_1. Crossing past A = 1 immediately splits AH from GUE (AUC = 1.0000 at A = 2.0), proving that no finite correlation order n inside sum |alpha_j| < 2 can eliminate the Alternative Hypothesis."
       }
     }
   ]

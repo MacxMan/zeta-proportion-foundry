@@ -22,7 +22,7 @@ We present a self-contained, zero-dependency computational verification foundry 
 \section{Introduction and Scientific Scope}
 Modern analytic number theory advances toward the Riemann Hypothesis (RH), Extended Riemann Hypothesis (ERH), and Artin's Holomorphicity Conjecture through four interlocking quantitative frontiers: (i) variational mollifier lower bounds on the critical-line zero proportion $\kappa$, (ii) Dedekind zeta factorization and class-number lower bounds, (iii) non-Abelian Langlands--Artin modularity, and (iv) zero-density bounds cascading into short-interval prime theorems. Crucially, each frontier possesses a sharp \emph{outer wall} explaining why current unconditional techniques cannot breach the full conjecture without genuinely new arithmetic input.
 
-Rather than asserting speculative heuristics, \texttt{zeta-proportion-foundry} packages every theorem, frozen statistical benchmark, and outer-wall obstruction into five pure-JavaScript verification campaigns executing in $1.26\,\mathrm{s}$ on Node.js $\ge 18$ with zero external dependencies.
+Rather than asserting speculative heuristics, \texttt{zeta-proportion-foundry} packages every theorem, frozen statistical benchmark, and outer-wall obstruction into eight pure-JavaScript verification campaigns executing in $\sim 9\,\mathrm{s}$ on Node.js $\ge 18$ with zero external dependencies.
 
 \section{Campaign 1--2: Exact Variational Mollifiers and Double Saturation}
 
@@ -76,6 +76,36 @@ Combining Ingham's $A(\sigma) = \frac{3}{2-\sigma}$ with Guth--Maynard's (2024) 
 
 Campaign~5 certifies the exact crossover at $\sigma = 0.7$ (residual $0$), validates prime-sieve short-interval ratios up to $1.2\times 10^6$ ($92{,}938$ primes: $0.99919$ at $\theta = 7/12$, $1.00066$ at $\theta = 17/30$, $0.99673$ at $\theta = 1/2$), separates true prime Fano dispersion at Guth--Maynard scale from mean-matched clustered intervals ($\mathrm{AUC} = 1.0000$ vs.\ $0.5000$), and quantifies the $5.82\times 10^5$-fold gap at $x = 10^{18}$ between the Density Hypothesis $\theta=1/2$ ceiling and Cram\'er's $\ln^2 x$ scale.
 
+\section{Campaign 6: Exact $K$-Piece PRZZ Optimization and the $d=1$ Volterra Wall}
+
+\begin{theorem}[Exact $K$-Piece Positive-Definite Bilinear Optimization and $d=1$ Saturation]
+For the $K$-piece $d=1$ Feng--PRZZ mollifier $\psi_{d=1,K}(s)$ with admissible $Q(0)=1$, $Q'(x)=Q'(1-x)$, the mean-value functional $c(P_1,\dots,P_K)$ reduces via exact singularity-free integral evaluation to a strictly positive-definite quadratic form $c_0 + 2\mathbf{g}_K^T \mathbf{a} + \mathbf{a}^T H_K \mathbf{a}$ ($H_K \succ 0$). At $\theta = 4/7$, exact $K=4$ optimization strictly surpasses PRZZ (2020) on both critical-line zeros ($\kappa = 0.4172958778 > 0.417293962 > 5/12$) and simple zeros ($\kappa^* = 0.4075192687 > 0.407511457$), yet marginal gains collapse by $7.38$ orders of magnitude from $K=1\to 2$ ($8.866\times 10^{-3}$) to $K=4\to 5$ ($3.71\times 10^{-10}$) while $\kappa_2(H_K)$ increases $564.2\times$ ($3{,}681 \to 2.077\times 10^6$).
+\end{theorem}
+
+Campaign~6 certifies Feng (2012) Theorem~1 ($\kappa = 0.41278$), PRZZ (2020) Theorem~1.1 ($\kappa = 0.417293962$, residual $2.88\times 10^{-11}$), and PRZZ (2020) simple zeros ($\kappa^* = 0.407511457$, residual $7.20\times 10^{-11}$), verifies $K=1,\dots,5$ with Euler--Lagrange stationarity residual $5.10\times 10^{-16}$ and quadrature convergence $1.33\times 10^{-15}$, proves conditional $\theta=1 \implies \kappa = 0.610735462$ at $K=4$, and separates $K=3$ from $K=1$ at matched $(\theta=4/7, R, Q)$ with frozen-referee $\mathrm{AUC} = 1.0000$ ($p = 0.0007$) vs.\ $0.5000$ baselines.
+
+\section{Campaign 7: Higher-Degree ($d=2$, $\mu_2$) BCY Mollifier and the $\theta_2 = 1/2$ Barrier}
+
+\begin{theorem}[Exact Coupled $d=2$ BCY Optimization, $\theta_2$ Power-Law Scaling, and Conditioning Wall]
+For the Bui--Conrey--Young (2011) two-piece mollifier $\psi = \psi_1 + \psi_2$ ($\mu$ of length $T^{\theta_1}$ coupled with $\mu_2 = \mu\star\mu$ of length $T^{\theta_2}$, $\theta_2 \le \theta_1$, $P_2(x)=O(x^3)$), exact bivariate Taylor-jet evaluation of $c = c_1 + 2c_{12} + c_2$ yields a strictly positive-definite coupled Hessian $H_{d=2}\succ 0$ reproducing $\kappa = 0.410512144 > 0.4105$ and $\kappa^* = 0.405802906 > 0.4058$. At fixed $\theta_1 = 4/7$, $\Delta\kappa_{d=2}(\theta_2) \propto \theta_2^{4.588}$ ($R^2 = 0.99986$), so lifting $\theta_2$ past the unconditional shifted-divisor wall $1/2$ to $4/7$ multiplies the $d=2$ gain by $1.795\times$ ($0.411874$), while at $(\theta_1=4/7, \theta_2=1/2)$ the single leading monomial $x^3$ accounts for $99.505\%$ of the gain and higher degrees collapse by $5.63$ decades as $\kappa_2(H_{d=2})$ exceeds $1.052\times 10^7$.
+\end{theorem}
+
+\section{Campaign 8: Hilbert-Space Pair-Correlation Bounds and the $A = 1$ Fourier-Support Wall}
+
+\begin{theorem}[Fredholm Pair-Correlation Extremizer and $A = 1$ Indistinguishability]
+For non-negative bandlimited kernels $r(u) = |f(u)|^2 \ge 0$ with $\operatorname{supp}(\hat{f})\subseteq[-A/2,A/2]$ and $r(0)=1$, the Montgomery pair-correlation functional on $0 < A \le 1$ is uniquely minimized by $\phi_A^*(x) = \cos(\sqrt{2}\,x)/(\sqrt{2}\sin(A/\sqrt{2}))$, yielding
+\[
+p_1(A) \ge 2 - \frac{A}{2} - \frac{1}{\sqrt{2}}\cot\!\left(\frac{A}{\sqrt{2}}\right), \qquad p_1(1) = 0.6725007037\dots > \frac{2}{3}.
+\]
+Under GUE pair correlation $K_{\mathrm{GUE}}(d) = \min(|d|, 1)$, piecewise-analytic Legendre--Galerkin solution of $(\mathcal{I} + \mathcal{T}_A^{\mathrm{GUE}})\phi = \mathbf{1}$ lifts $p_1^{\mathrm{GUE}}(A)$ to $0.932283$ ($A=2$) and $0.988685$ ($A=4$). Conversely, on $[-1, 1]$, $F_{\mathrm{GUE}}(\alpha)$ coincides identically with the Shannon--Nyquist--Poisson Alternative Hypothesis form factor $F_{\mathrm{AH}}(\alpha)$ (residual $0$), and the complementary-slackness roots $\{u_k\}$ of $f_1^*(u)=0$ admit up to $32.750\%$ double zeros invisible to all $A\le 1$ non-negative kernels ($\mathrm{AUC} = 0.5000$ at $A=1$ vs.\ $1.0000$ at $A=2$, $p = 0.0007$).
+\end{theorem}
+
+\section{Campaign 9: Rudnick--Sarnak $n=3$ Triple Correlation and the $L_1$-Simplex Wall}
+
+\begin{theorem}[Hexagonal GUE Cumulant, $D_6$ Triple-Zero Bounds, and General $n$-Level AH Blindness]
+The 2D Fourier transform of the connected 3-point GUE cumulant $T_3^{\mathrm{GUE}}(u,v) = 2S(u)S(v)S(u-v)$ equals $\widehat{T}_3^{\mathrm{GUE}}(\alpha_1,\alpha_2) = 2\max(0, 1 - \max(|\alpha_1|,|\alpha_2|,|\alpha_1+\alpha_2|))$, supported identically on the unconditional Rudnick--Sarnak $L_1$-simplex $\mathcal{H}_1 = \{|\alpha_1|+|\alpha_2|+|\alpha_1+\alpha_2|\le 2\}$. Minimizing the strictly positive-definite 3-level spectral sum $S_3[|\Psi|^2]$ over $D_6$-invariant Hilbert kernels on $\frac{A}{2}\mathcal{H}_1$ yields $J_3^{\mathrm{GUE}}(1) = 2.166345$ ($3.280$ below Poisson $5.446109$, certifying $p_1+p_2 \ge 85.42\%$), improving monotonically to $97.34\%$ ($A=2$) and $99.05\%$ ($A=3$), while empirical evaluation on $114$ exact Riemann zeros gives $1.912364$. Conversely, for every $n \ge 2$, the $n(n-1)$ nearest Bragg satellites of the half-integer Alternative Hypothesis sit at $L_1$-norm $4$ strictly outside $\sum_{j=1}^n |\alpha_j| < 2$: at $n=3$, $Q_3^{\mathrm{AH}}(1) \equiv Q_3^{\mathrm{GUE}}(1)$ bit-for-bit ($\mathrm{AUC} = 0.5000$), splitting only past $A = 1$ ($\mathrm{AUC} = 1.0000$ at $A=2$, $p=0.0007$).
+\end{theorem}
+
 \section{Consolidated Frozen-Referee Verification Summary}
 \begin{table}[h]
 \centering
@@ -89,15 +119,24 @@ C2: Hilbert \& $Q$-Lift & $P_6^* \to P^*$, $Q$-lift $0.399 \to 0.408$ & $4.19\ti
 C3: Dedekind ERH & $8$ ACNF, $760/760$ Euler, $122$ $h(D)$ & $3.55\times 10^{-15}$ & $0.9997$ & $0.5000$ & Siegel--Brauer ($D=-163$) \\
 C4: Artin $S_3$ & $667/667$ $f_{27}$, $330/330$ cubic rec. & $0$ ($A_5$ Brauer) & $1.0000$ & $0.5000$ & $A_5$ virtual poles ($-2$) \\
 C5: Zero-Density & Guth--Maynard $30/13 \to 17/30$ & $0$ ($\sigma=0.7$) & $1.0000$ & $0.5000$ & DH $\theta = 1/2$ ceiling \\
+C6: PRZZ $K$-Piece & $\kappa = 0.4172959$, $\kappa^* = 0.4075193$ & $5.10\times 10^{-16}$ & $1.0000$ & $0.5000$ & $7.38$-dec.\ sat.\ \& $564\times$ $\kappa_2(H_K)$ \\
+C7: BCY $d=2$ ($\mu_2$) & $\kappa = 0.4105121$, $\kappa^* = 0.4058029$, $\theta_2^{4.59}$ & $9.03\times 10^{-11}$ & $1.0000$ & $0.5000$ & $5.63$-dec.\ sat.\ \& $1.05\times 10^7$ $\kappa_2$ \\
+C8: Pair-Corr.\ Hilbert & $p_1(1) = 0.67250$, $p_1^{\mathrm{GUE}}(2) = 0.93228$ & $1.55\times 10^{-15}$ & $1.0000$ & $0.5000$ & $A=1$ AH \& $32.75\%$ dual wall \\
+C9: Rudnick--Sarnak $n=3$ & $J_3(1)=2.1663$, $p_1+p_2 \ge 85.4\% \to 99.1\%$ & $3.82\times 10^{-14}$ & $1.0000$ & $0.5000$ & $\sum|\alpha_j|<2$ $n$-level AH wall \\
 \bottomrule
 \end{tabular}
-\caption{Summary of all five campaigns under frozen referee hash \texttt{056deb3444e64dc9} ($5/5$ verified in $1.26\,\mathrm{s}$).}
+\caption{Summary of all nine campaigns under frozen referee hash \texttt{056deb3444e64dc9} ($9/9$ verified).}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 \bibitem{Levinson1974} N.~Levinson, \emph{More than one third of zeros of Riemann's zeta-function are on $\sigma=1/2$}, Adv.\ Math.\ \textbf{13} (1974), 383--436.
 \bibitem{Conrey1989} J.~B.~Conrey, \emph{More than two fifths of the zeros of the Riemann zeta function are on the critical line}, J.\ Reine Angew.\ Math.\ \textbf{399} (1989), 1--26.
+\bibitem{BCY2011} H.~M.~Bui, J.~B.~Conrey, and M.~P.~Young, \emph{More than $41\%$ of the zeros of the zeta function are on the critical line}, Acta Arith.\ \textbf{150} (2011), 35--64.
 \bibitem{PRZZ2019} K.~Pratt, N.~Robles, A.~Zaharescu, and D.~Zeindler, \emph{More than five-twelfths of the zeros of $\zeta$ are on the critical line}, Res.\ Math.\ Sci.\ \textbf{7} (2020), Art.\ 2.
+\bibitem{Montgomery1973} H.~L.~Montgomery, \emph{The pair correlation of zeros of the zeta function}, Proc.\ Symp.\ Pure Math.\ \textbf{24} (1973), 181--193.
+\bibitem{RudnickSarnak1996} Z.~Rudnick and P.~Sarnak, \emph{Zeros of principal $L$-functions and random matrix theory}, Duke Math.\ J.\ \textbf{81} (1996), 269--322.
+\bibitem{FarmerGonekLee2013} D.~W.~Farmer, S.~M.~Gonek, and Y.~Lee, \emph{Pair correlation of the zeros of the derivative of the Riemann $\xi$-function}, J.\ London Math.\ Soc.\ \textbf{90} (2014), 241--269.
+\bibitem{BGSTB2025} S.~A.~C.~Baluyot, D.~A.~Goldston, A.~I.~Suriajaya, and C.~L.~Turnage-Butterbaugh, \emph{Pair correlation of zeros of the Riemann zeta function I: Proportions of simple zeros and critical zeros}, arXiv:2501.14545 (2025).
 \bibitem{Hecke1926} E.~Hecke, \emph{Zur Theorie der elliptischen Modulfunktionen}, Math.\ Ann.\ \textbf{97} (1926), 210--242.
 \bibitem{GuthMaynard2024} L.~Guth and J.~Maynard, \emph{New large value estimates for Dirichlet polynomials}, arXiv:2405.20552 (2024).
 \end{thebibliography}

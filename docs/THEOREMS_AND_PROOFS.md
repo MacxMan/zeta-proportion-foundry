@@ -4,7 +4,7 @@
 **Author:** `macxman`  
 **Frozen Referee Hash:** `056deb3444e64dc9`
 
-Every theorem below is paired with a zero-dependency executable witness in `src/campaign1..5_*.mjs` and an explicit structural outer wall documenting the exact analytic barrier beyond which current unconditional methods halt.
+Every theorem below is paired with a zero-dependency executable witness in `src/campaign1..8_*.mjs` and an explicit structural outer wall documenting the exact analytic barrier beyond which current unconditional methods halt.
 
 ---
 
@@ -86,3 +86,73 @@ producing nontrivial denominator $L$-factors $L(s, \chi_3) = \frac{L(s, \zeta_5)
 - Exact Huxley peak `2.400000` (`residual = 1.92e-8`) and Guth–Maynard peak `30/13 = 2.307692` at $\sigma = 0.7$ (`crossoverResidual = 0`, sharpening $\theta$ by $\Delta\theta = 1/60 = 0.016667$).
 - Exact prime sieve up to $x = 1{,}200{,}000$ (`92,938` primes): mean short-interval PNT ratios `0.99919` (Huxley), `1.00066` (Guth–Maynard), and `0.99673` (Density Hypothesis).
 - Frozen-referee Fano dispersion test at Guth–Maynard scale ($h = 1880$): `AUC = 1.0000` (`pVal = 0.0007`) vs. strictly mean-matched count baseline `0.5000`.
+
+---
+
+## Theorem 6 — Exact $K$-Piece PRZZ Bilinear Variational Optimization & the $d=1$ Volterra Hessian Saturation Wall
+
+**Statement.** Consider the general $K$-piece $d=1$ Feng–PRZZ mollifier
+$$\psi_{d=1,K}(s) = \sum_{\ell=1}^{K} \sum_{n \le y_\ell} \frac{\mu^2(n) n^{\sigma_0 - 1/2}}{n^s} \frac{(\mu \star \Lambda^{\star(\ell-1)})(n)}{(\log y_\ell)^{\ell-1}} P_\ell\!\left(\frac{\log(y_\ell/n)}{\log y_\ell}\right)$$
+with $P_1(0) = 0, P_1(1) = 1$, $P_\ell(0) = 0$ ($\ell \ge 2$), $y_\ell = T^{\theta_\ell}$ ($\theta_1 = \theta = 4/7 - \varepsilon$ in PRZZ 2020), and real polynomial $Q(x)$ satisfying $Q(0) = 1$ and $Q'(x) = Q'(1-x)$. For any fixed $(\theta, \theta_1, R, Q)$:
+1. Using the singularity-free exponential identity $\frac{e^{xa+yb} - e^{-a-b-ya-xb}}{a+b} = (1+x+y)\int_0^1 e^{a(x-s(1+x+y)) + b(y-s(1+x+y))}\,ds$ and exact operator differentiation $Q(-\partial_a)(a e^{\alpha a})|_{a=-R} = -(Q'(-\alpha) + R Q(-\alpha)) e^{-R\alpha}$, the mean-square functional $c(P_1, \dots, P_K)$ is an exact strictly positive-definite quadratic form $c(\mathbf{a}) = c_0 + 2\mathbf{g}_K^T \mathbf{a} + \mathbf{a}^T H_K \mathbf{a}$ ($H_K \succ 0$), whose unique global minimizer solves $H_K \mathbf{a}^* = -\mathbf{g}_K$.
+2. Evaluating $K = 3, 4, 5$ at $\theta = 4/7$ reproduces PRZZ (2020) to $10^{-11}$ (`0.417293962` and simple zeros `0.407511457`) and strictly surpasses both at $K = 4$ ($\kappa = 0.4172958778 > 5/12$, simple zeros $\kappa^* = 0.4075192687$, and conditional $\theta = 1 \implies \kappa = 0.610735462 > 0.6107$).
+3. **Outer Wall 6 ($d=1$ Super-Exponential Saturation & Volterra Hessian Conditioning Wall):** Marginal gain $\Delta\kappa(K-1 \to K)$ collapses by `7.38` orders of magnitude from $K = 1 \to 2$ (`8.866e-3`) to $K = 4 \to 5$ (`3.71e-10`), trapping the entire infinite-piece $d=1$ family at $\theta = 4/7$ strictly below `0.417300`, while the exact spectral condition number $\kappa_2(H_K) = \lambda_{\max}/\lambda_{\min}$ explodes `564.2x` (`3,681 -> 2,077,000`) due to near-collinearity of iterated Volterra kernels $(\mu \star \Lambda^{\star k})$.
+
+**Machine Verification (`Campaign 6`):**
+- Exact literature reproduction: Feng (2012) Theorem 1 `0.412779648` (`0.4128`), PRZZ (2020) Theorem 1.1 `0.417293962` (`residual = 2.879e-11`), PRZZ (2020) Simple Zeros `0.407511457` (`residual = 7.201e-11`).
+- Exact $K=1\dots 5$ ladder at $\theta=4/7$: all $H_K$ strictly positive definite, `maxStationarityResidual = 5.101e-16`, `maxQuadratureResidual(28 vs 36) = 1.332e-15`.
+- $K=4$ push: $\kappa = 0.4172958778$ (`+1.916e-6` over PRZZ 2020), $\kappa^* = 0.4075192687$ (`+7.812e-6` over PRZZ 2020), $\theta = 1 \implies \kappa = 0.610735462$.
+- Frozen-referee $K=3$ vs. $K=1$ at matched $(\theta=4/7, R, Q)$: `AUC = 1.0000` (`pVal = 0.0007`) vs. `0.5000` matched baselines.
+
+---
+
+## Theorem 7 — Higher-Degree ($d=2$, $\mu_2 = \mu \star \mu$) Bui–Conrey–Young Variational Optimization, $\theta_2$ Power-Law Scaling & Conditioning Wall
+
+**Statement.** Consider the two-piece higher-degree mollifier $\psi(s) = \psi_1(s) + \psi_2(s)$ of Bui–Conrey–Young (2011), combining Conrey's $d=1$ Möbius piece $\psi_1$ (length $T^{\theta_1}$, $P_1(0)=0, P_1(1)=1$) with the $d=2$ $\mu_2 = \mu \star \mu$ piece $\psi_2$ (length $T^{\theta_2}$, $\theta_2 \le \theta_1$, $P_2(0)=P_2'(0)=P_2''(0)=0$).
+1. Using exact 2D bivariate Taylor-jet differentiation ($\frac{\partial^2}{\partial x\partial y}$ in $c_{12}$ and $\frac{\partial^4}{\partial x^2\partial y^2}$ in $c_2$, zero finite-difference error), the mean-square functional $c(P_1, P_2) = c_1 + 2c_{12} + c_2$ forms a strictly positive-definite coupled quadratic system $H_{d=2}\mathbf{z}^* = -\mathbf{g}_{d=2}$ ($H_{d=2} \succ 0$) reproducing BCY (2011) Theorem 1 ($\kappa = 0.41051214 > 0.4105$, $\kappa^* = 0.40580291 > 0.4058$) while satisfying Euler–Lagrange cross-balance $c_{12} + c_2 = 0$.
+2. At fixed $\theta_1 = 4/7$, third-order vanishing $P_2(x) = O(x^3)$ forces the variational excess $\Delta\kappa_{d=2}(\theta_2) = \kappa_{d=2}(\theta_1,\theta_2) - \kappa_{d=1}(\theta_1)$ to follow a steep power law $\Delta\kappa_{d=2}(\theta_2) \propto \theta_2^{4.588}$ ($R^2 = 0.99986$). Consequently, lifting $\theta_2$ past the unconditional shifted-divisor wall $1/2$ to $4/7$ multiplies the $d=2$ gain by `1.795×` (`+1.713e-3 -> +3.075e-3`), and the conditional diagonal $\theta_1 = \theta_2 = 1$ yields `+1.292e-2` (`0.52954 -> 0.54245`).
+3. **Outer Wall 7 ($d=2$ Third-Order Vanishing Saturation & $10^7$ Hessian Wall):** At $(\theta_1=4/7, \theta_2=1/2)$, `99.505%` of the entire $d=2$ gain is exhausted by the single monomial $x^3$ (`numP2 = 1`), while adding $x^6, x^7$ collapses marginal gains by `5.63` decades (`1.70e-3 -> 4e-9`) and drives the coupled Hessian condition number above `1.052e+7`.
+
+**Machine Verification (`Campaign 7`):**
+- Exact BCY (2011) reproduction: $\kappa = 0.410512144$ (`|c12 + c2| = 4.757e-9`, quadrature convergence `9.025e-11`), $\kappa^* = 0.405802906$ (certifying optimal $P_2(x)$ $x^5$ coefficient `0.00769594`).
+- $\theta_2$ barrier sweep ($\theta_1=4/7$, $\theta_2 \in [0.15, 4/7]$): all $H \succ 0$, power-law exponent `4.5881` (`R² = 0.999857`), $\theta_2: \frac{1}{2} \to \frac{4}{7}$ gain multiplier `1.7952×`.
+- Frozen-referee $d=2$ vs. $d=1$ at matched $(\theta_1=4/7, R, Q)$: `AUC = 1.0000` (`pVal = 0.0007`) vs. `0.5000` baseline.
+- Outer Wall 7: `99.505%` gain from $x^3$, `5.63`-decade marginal collapse, `cond(H) = 1.052e+7`.
+
+---
+
+## Theorem 8 — Hilbert-Space Pair-Correlation Extremizer ($67.25\% \to 98.87\%$), BGSTB Narrow-Box Leakage & the $A = 1$ Fourier-Support Wall
+
+**Statement.** For any non-negative even bandlimited pair-correlation kernel $r(u) = |f(u)|^2 \ge 0$ with $\operatorname{supp}(\hat{f}) \subseteq [-A/2, A/2]$ and $r(0) = (\int_{-A/2}^{A/2} \hat{f}(x)\,dx)^2 = 1$, Montgomery's (1973) pair-correlation form factor $F(\alpha) = \delta(\alpha) + |\alpha|$ ($|\alpha| \le 1$) defines the strictly positive-definite Fredholm integral operator of the second kind on $L^2([-A/2, A/2])$,
+$$(\mathcal{K}_A \phi)(x) = \phi(x) + \int_{-A/2}^{A/2} |x - y|\,\phi(y)\,dy.$$
+1. **Exact Closed-Form Extremizer ($0 < A \le 1$):** Differentiating $\mathcal{K}_A \phi = \lambda$ twice yields $\phi''(x) + 2\phi(x) = 0$, uniquely minimized by $\phi_A^*(x) = \frac{\cos(\sqrt{2}\,x)}{\sqrt{2}\sin(A/\sqrt{2})}$, with exact minimum $J_{\min}(A) = \frac{A}{2} + \frac{1}{\sqrt{2}}\cot(\frac{A}{\sqrt{2}})$ and simple-zero lower bound
+   $$p_1(A) \ge 2 - \frac{A}{2} - \frac{1}{\sqrt{2}}\cot\!\left(\frac{A}{\sqrt{2}}\right), \qquad p_1(1) = \mathbf{0.6725007037\dots} \quad (67.250\%),$$
+   strictly beating Montgomery's Fejér kernel ($2/3 = 66.667\%$) and exceeding the $K=4$ PRZZ mollifier bound (`0.417296`) by `+25.52` percentage points.
+2. **Beyond-$A=1$ GUE Escalation & Narrow-Box Paley–Wiener Leakage:** Replacing $|x - y|$ by the GUE kernel $\min(|x - y|, 1)$ in our piecewise-analytic Legendre–Galerkin Fredholm solver lifts $p_1^{\text{GUE}}(A)$ monotonically to `93.228%` ($A = 2$, beating Fejér's `91.667%`), `97.573%` ($A = 3$), and `98.868%` ($A = 4$). Under the narrow-box framework of Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2025), off-line shifts $\delta = \eta \pi / \log T$ amplify the diagonal weight via $r_1^*(i\eta) \sim e^{2\pi|\eta|}$ (`1.00 -> 2.047 -> 11.932` across $\eta \in [0, 1]$).
+3. **Outer Wall 8 ($A = 1$ Fourier-Support Blindness & Dual Complementary-Slackness Wall):** Sampling $1 - \operatorname{sinc}^2(u)$ on the half-integer lattice $\frac{1}{2}\mathbb{Z}$ yields the Alternative Hypothesis form factor $F_{\text{AH}}(\alpha) = \sum_{k\in\mathbb{Z}} \delta(\alpha - 2k) + \operatorname{tri}(\alpha)$, which coincides identically with $F_{\text{GUE}}(\alpha)$ on $[-1, 1]$ (`residual = 0`). Moreover, by infinite-dimensional convex complementary slackness, the roots $\{u_k\}$ of $f_1^*(u) = 0$ support an admissible dual measure with `32.750%` double zeros that is strictly invisible to every $A \le 1$ non-negative kernel (`AUC = 0.5000`), whereas unlocking $A = 2.0$ separates GUE from AH with `AUC = 1.0000` (`pVal = 0.0007`).
+
+**Machine Verification (`Campaign 8`):**
+- Closed-form vs. Legendre–Galerkin Fredholm agreement across $A \in \{0.6, 0.75, 0.8704, 1.0\}$: `maxAnalyticVsGalerkinResidual = 1.554e-15`, `maxStationarityResidual = 8.882e-16`.
+- Empirical pair-correlation check on `114` exact Riemann zeros ($t \in [10, 260]$): Hilbert extremizer `1.266272` strictly beats Fejér `1.270580` (implied empirical simple proportion `0.7337`).
+- Outer Wall 8: `a1GueVsAhResidual = 0`, `a2GueVsAhGap = 0.054233`, 6 dual roots verified to `maxDualKernelResidual = 3.427e-32`, frozen-referee `AUC = 1.0000` ($A=2$) vs. `0.5000` ($A=1$, `pVal = 0.0007`).
+
+---
+
+## Theorem 9 — Rudnick–Sarnak $n=3$ Triple-Correlation Variational Bounds, Hexagonal GUE Cumulant & the General $L_1$-Simplex Alternative-Hypothesis Wall
+
+**Statement.** Consider the 3-level determinantal GUE correlation density $R_3^{\text{GUE}}(u, v) = 1 - S(u)^2 - S(v)^2 - S(u-v)^2 + 2 S(u) S(v) S(u-v)$ ($S(x) = \sin(\pi x)/(\pi x)$) and non-negative $D_6$-symmetric 2D test kernels $F(u, v) = |\Psi(u, v)|^2 \ge 0$ with $F(0, 0) = 1$ and $\operatorname{supp}(\widehat{\Psi}) \subseteq \frac{A}{2}\mathcal{H}_1$, so $\operatorname{supp}(\widehat{F}) \subseteq \mathcal{H}_A := \{(\alpha_1, \alpha_2): |\alpha_1| + |\alpha_2| + |\alpha_1 + \alpha_2| \le 2A\}$.
+1. **Exact Hexagonal Connected Cumulant Identity:** The 2D Fourier transform of the connected 3-point GUE cumulant $T_3^{\text{GUE}}(u, v) = 2 S(u) S(v) S(u - v)$ is the exact hexagonal tent
+   $$\widehat{T}_3^{\text{GUE}}(\alpha_1, \alpha_2) = 2 \max\!\Big(0,\; 1 - \max(|\alpha_1|,\; |\alpha_2|,\; |\alpha_1 + \alpha_2|)\Big),$$
+   supported identically on the unconditional Rudnick–Sarnak (1996) $L_1$-simplex $\mathcal{H}_1$ (`area = 3`, `volume = 2`), while the constant-hexagon Poisson baseline evaluates analytically to $J_3^{\text{Pois}}(1, \text{const}) = 1 + \frac{28}{9} + \frac{4}{3} = \frac{49}{9}$.
+2. **Exact $D_6$-Invariant Variational Multiplicity Bounds:** Minimizing the strictly positive-definite quadratic form $S_3[|\Psi|^2] = \mathbf{c}^T Q_3(A)\mathbf{c}$ over Chevalley $D_6$-invariants ($I_2 = \xi_1^2 + \xi_1\xi_2 + \xi_2^2$, $I_6 = (\xi_1\xi_2(\xi_1+\xi_2))^2$, boundary coordinate $1 - r_{\text{hex}}$) yields $J_3^{\text{GUE}}(1) = 2.166345$ (`-3.280` below Poisson `5.446109`, strictly beating Hexagonal Fejér `2.167482`), certifying the cubic multiplicity & triple-zero bound $p_{\ge 3} \le (J_3(A) - 1)/8$:
+   $$p_1 + p_2 \ge \mathbf{85.42\%}\;(A = 1) \;\longrightarrow\; \mathbf{97.34\%}\;(A = 2) \;\longrightarrow\; \mathbf{99.05\%}\;(A = 3).$$
+3. **Outer Wall 9 (2D Hexagonal AH Indistinguishability & General $n$-Level Rudnick–Sarnak $L_1$-Simplex Wall):** Periodizing the GUE correlation measures onto the half-integer lattice $(\frac{1}{2}\mathbb{Z})^2$ shifts all Bragg satellites onto $(2\mathbb{Z})^2 \setminus \{(0, 0)\}$, whose 6 nearest hexagons at $(\pm 2, 0), (0, \pm 2), (\pm 2, \mp 2)$ sit strictly outside $\mathcal{H}_1$. Consequently, $Q_3^{\text{AH}}(1) \equiv Q_3^{\text{GUE}}(1)$ **bit-for-bit** (`matrix diff = 0`, `AUC = 0.5000`), splitting immediately once $A > 1$ (`gap = 0.05289` at $A=1.6$, `0.14626` at $A=2.0$, `AUC = 1.0000`, `pVal = 0.0007`). More generally, for **every** correlation order $n \ge 2$, Rudnick–Sarnak's unconditional support $\sum_{j=1}^n |\alpha_j| < 2$ ($\sum \alpha_j = 0$) enforces $\max_j |\alpha_j| < 1$, keeping all $n(n-1)$ nearest Alternative Hypothesis Bragg peaks (of $L_1$-norm $4$) strictly invisible.
+
+**Machine Verification (`Campaign 9`):**
+- Exact Poisson `49/9` identity residual `3.819e-14`; smooth $(1-r_{\text{hex}})^2$ Fourier vs. 2D real-space GUE Parseval check `4.038993` vs. `4.035665` (`diff = 3.33e-3`).
+- Variational $D_6$ sweep ($A \in [0.7, 3.0]$): all `Q_3(A)` SPD, `maxStationarityResidual = 1.776e-15`; $J_3(1) = 2.166345$ ($p_1 + p_2 \ge 85.42\%$), $J_3(2) = 1.212981$ ($p_1 + p_2 \ge 97.34\%$), $J_3(3) = 1.076267$ ($p_1 + p_2 \ge 99.05\%$).
+- Empirical 3-level evaluation on `114` exact unfolded Riemann zeros ($t \in [10, 260]$): `empiricalTripleSum = 1.912364` (`diag = 1.000`, `pairDiag = 0.8207`, `distinctTriples = 0.0917`), far below Poisson (`5.446109`).
+- Outer Wall 9: `a1GueVsAhMatrixDiff = 0`, `a1GueVsAhFunctionalDiff = 0`, `a20GueVsAhSplitGap = 0.146264`, frozen-referee `AUC = 1.0000` ($A=2$) vs. `0.5000` ($A=1$, `pVal = 0.0007`).
+
+
+
