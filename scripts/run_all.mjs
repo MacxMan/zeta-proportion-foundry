@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * UNIFIED FROZEN-REFEREE VERIFICATION RUNNER
- * Executes all 9 campaigns of zeta-proportion-foundry, verifies every exact theorem,
+ * Executes all 10 campaigns of zeta-proportion-foundry, verifies every exact theorem,
  * statistical referee check, and outer-wall obstruction, and writes the machine-readable
  * receipt to receipts/latest_verification.json.
  *
@@ -23,6 +23,7 @@ import { runCampaign6 } from "../src/campaign6_przz_kpiece_optimization.mjs";
 import { runCampaign7 } from "../src/campaign7_bcy_higher_degree_mollifier.mjs";
 import { runCampaign8 } from "../src/campaign8_pair_correlation_hilbert_bounds.mjs";
 import { runCampaign9 } from "../src/campaign9_triple_correlation_simplex_wall.mjs";
+import { runCampaign10 } from "../src/campaign10_katz_sarnak_family_density_wall.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -37,11 +38,12 @@ const runners = [
   runCampaign6,
   runCampaign7,
   runCampaign8,
-  runCampaign9
+  runCampaign9,
+  runCampaign10
 ];
 
 console.log("========================================================================");
-console.log("  ZETA-PROPORTION-FOUNDRY — FROZEN-REFEREE 9-CAMPAIGN VERIFICATION");
+console.log("  ZETA-PROPORTION-FOUNDRY — FROZEN-REFEREE 10-CAMPAIGN VERIFICATION");
 console.log(`  Referee Hash: ${REFEREE_HASH} | Node ${process.version}`);
 console.log("========================================================================");
 

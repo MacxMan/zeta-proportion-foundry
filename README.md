@@ -1,13 +1,13 @@
 # `zeta-proportion-foundry`
 
-[![Verify All 9 Campaigns](https://github.com/MacxMan/zeta-proportion-foundry/actions/workflows/verify.yml/badge.svg)](https://github.com/MacxMan/zeta-proportion-foundry/actions/workflows/verify.yml)
+[![Verify All 10 Campaigns](https://github.com/MacxMan/zeta-proportion-foundry/actions/workflows/verify.yml/badge.svg)](https://github.com/MacxMan/zeta-proportion-foundry/actions/workflows/verify.yml)
 ![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**The Critical-Line Zero Proportion, Hilbert-Space Pair & $n=3$ Triple-Correlation, Dedekind ERH, Non-Abelian Artin $L$-Function, & Zero-Density Foundry**
+**The Critical-Line Zero Proportion, Hilbert-Space Pair & $n=3$ Triple-Correlation, Katz–Sarnak Family Density, Dedekind ERH, Non-Abelian Artin $L$-Function, & Zero-Density Foundry**
 
-A self-contained, **zero-dependency** Node.js (`>= 18`) computational verification suite certifying nine exact analytic number theory theorems and nine structural outer-wall obstructions under a frozen statistical referee protocol (`REFEREE_HASH = 056deb3444e64dc9`). Runs end-to-end in **~10 seconds** with zero external npm packages.
+A self-contained, **zero-dependency** Node.js (`>= 18`) computational verification suite certifying ten exact analytic number theory theorems and ten structural outer-wall obstructions under a frozen statistical referee protocol (`REFEREE_HASH = 056deb3444e64dc9`). Runs end-to-end in **~11 seconds** with zero external npm packages.
 
 ---
 
@@ -16,7 +16,7 @@ A self-contained, **zero-dependency** Node.js (`>= 18`) computational verificati
 ```bash
 npm test
 # or separately:
-node --test src/core/przzMultipieceEngine.test.mjs src/core/bcyHigherDegreeEngine.test.mjs src/core/pairCorrelationHilbertEngine.test.mjs src/core/tripleCorrelationSimplexEngine.test.mjs
+node --test src/core/przzMultipieceEngine.test.mjs src/core/bcyHigherDegreeEngine.test.mjs src/core/pairCorrelationHilbertEngine.test.mjs src/core/tripleCorrelationSimplexEngine.test.mjs src/core/katzSarnakDensityEngine.test.mjs
 node scripts/run_all.mjs
 ```
 
@@ -32,11 +32,12 @@ node src/campaign6_przz_kpiece_optimization.mjs
 node src/campaign7_bcy_higher_degree_mollifier.mjs
 node src/campaign8_pair_correlation_hilbert_bounds.mjs
 node src/campaign9_triple_correlation_simplex_wall.mjs
+node src/campaign10_katz_sarnak_family_density_wall.mjs
 ```
 
 ---
 
-## Nine-Campaign Verification Matrix (`REFEREE_HASH = 056deb3444e64dc9`)
+## Ten-Campaign Verification Matrix (`REFEREE_HASH = 056deb3444e64dc9`)
 
 | # | Campaign | Exact Law Certified | Residual / Match | Referee AUC (vs. Baseline) | Explicit Outer Wall |
 | :- | :--- | :--- | :--- | :--- | :--- |
@@ -49,6 +50,7 @@ node src/campaign9_triple_correlation_simplex_wall.mjs
 | **C7** | **Higher-Degree ($d=2, \mu_2$) BCY Mollifier** | Exact 2D bivariate Taylor-jet reproduction of BCY (2011) $\kappa = 0.41051214$ & $\kappa^* = 0.40580291$; $\Delta\kappa_{d=2} \propto \theta_2^{4.588}$ (`R² = 0.99986`), $\theta_2: \frac{1}{2}\to\frac{4}{7}$ lifts gain `1.80x`, $\theta_1=\theta_2=1 \to 0.54245$ | `9.03e-11` (quad.), `2.41e-14` (stat.) | **`1.0000`** vs. `0.5000` ($p=0.0007$) | $d=2$ degree saturation (`99.5%` from $x^3$, `5.63`-dec. collapse) & `1.05e+7` Hessian wall + $\theta_2 < 1/2$ barrier |
 | **C8** | **Hilbert-Space Pair-Correlation Bounds** | Exact Fredholm extremizer $p_1(A) = 2 - \frac{A}{2} - \frac{1}{\sqrt{2}}\cot(\frac{A}{\sqrt{2}})$ (`67.250%` at $A=1$, beating Fejér `2/3` & PRZZ `+25.5%`); GUE $A=2 \to 93.23\%$, $A=4 \to 98.87\%$; empirical check on `114` zeta zeros + BGSTB leakage | **`1.55e-15`** (Fredholm), **`0`** (AH at $A=1$) | **`1.0000`** ($A=2$) vs. `0.5000` ($A=1$, $p=0.0007$) | $A=1$ Fourier-support blindness (`0` diff vs. AH lattice; `32.75%` dual double-zero measure on roots of $f_1^*$) |
 | **C9** | **Rudnick–Sarnak $n=3$ Triple Correlation** | Exact hexagonal GUE cumulant $\widehat{T}_3^{\text{GUE}} = 2(1 - \max(|\alpha_1|,|\alpha_2|,|\alpha_1+\alpha_2|))_+$; $D_6$ variational $J_3(1)=2.1663$ (`-3.28` below Poisson `5.446`, $p_1+p_2 \ge 85.42\% \to 97.34\%$ at $A=2 \to 99.05\%$ at $A=3$); `114` zeta zeros `1.912` | **`3.82e-14`** (`49/9`), **`1.78e-15`** (stat.), **`0`** (AH at $A=1$) | **`1.0000`** ($A=2$) vs. `0.5000` ($A=1$, $p=0.0007$) | 2D hexagonal AH indistinguishability (`0` diff on $\mathcal{H}_1$, 6 Bragg satellites outside; no finite $n$ inside $\sum|\alpha_j|<2$ breaks AH) |
+| **C10** | **Katz–Sarnak 1-Level Family Density** | Exact 5-group Parseval; Hilbert variational non-vanishing: $U$ `50.0%`, $USp$ `75.0% -> 94.27%` ($\sigma=1\to 2$), $SO_{\text{even}}$ `25.0% -> 56.77%`; real quadratic $USp$ (`1,823` $d$, Miller err `0.0058`) vs. prime $U$ (`597` $\chi \bmod 599$, err `0.0063`) | **`4.44e-16`** (stat.), **`1.11e-16`** ($1/\sigma$), **`0`** ($O$ vs. $SO_e$) | **`1.0000`** ($USp$ vs. $U$, $p=0.0007$; base `0.5000`) | $O$ vs. $SO_{\text{even}}$ blind at $\sigma\le 1$ (`AUC=0.50 -> 1.00` at $\sigma=2$); uncancelled $L^1$ explodes `13.3×` (`345.8×` family cancellation lost at $M=1$) |
 
 ---
 
@@ -63,7 +65,7 @@ zeta-proportion-foundry/
 ├── receipts/
 │   └── latest_verification.json                          # Machine-readable frozen-referee output receipt
 ├── scripts/
-│   └── run_all.mjs                                       # Unified 9-campaign runner & receipt writer
+│   └── run_all.mjs                                       # Unified 10-campaign runner & receipt writer
 ├── src/
 │   ├── core/
 │   │   ├── levinsonConreyEngine.mjs                      # 24-pt Gauss-Legendre, exact EL & Hilbert solver
@@ -75,6 +77,8 @@ zeta-proportion-foundry/
 │   │   ├── pairCorrelationHilbertEngine.test.mjs         # node:test unit suite for Hilbert pair-correlation engine
 │   │   ├── tripleCorrelationSimplexEngine.mjs            # Exact Rudnick-Sarnak n=3 hexagonal cumulant & D_6 solver
 │   │   ├── tripleCorrelationSimplexEngine.test.mjs       # node:test unit suite for Rudnick-Sarnak n=3 engine
+│   │   ├── katzSarnakDensityEngine.mjs                   # Exact Katz-Sarnak 1-level density, non-vanishing & Dirichlet family engine
+│   │   ├── katzSarnakDensityEngine.test.mjs              # node:test unit suite for Katz-Sarnak 1-level density engine
 │   │   ├── dedekindAndArtin.mjs                          # Kronecker, exact L(1,chi_D), S_3 Frobenius & f_27
 │   │   └── refereeAndZeta.mjs                            # Adaptive Euler-Maclaurin Hurwitz zeta & referee
 │   ├── campaign1_levinson_conrey_variational.mjs
@@ -85,7 +89,8 @@ zeta-proportion-foundry/
 │   ├── campaign6_przz_kpiece_optimization.mjs
 │   ├── campaign7_bcy_higher_degree_mollifier.mjs
 │   ├── campaign8_pair_correlation_hilbert_bounds.mjs
-│   └── campaign9_triple_correlation_simplex_wall.mjs
+│   ├── campaign9_triple_correlation_simplex_wall.mjs
+│   └── campaign10_katz_sarnak_family_density_wall.mjs
 ├── CITATION.cff
 ├── LICENSE
 └── package.json

@@ -1,7 +1,7 @@
 {
   "name": "zeta-proportion-foundry",
-  "version": "5.0.0",
-  "description": "Zero-dependency executable verification suite for Levinson-Conrey, PRZZ K-piece, and d=2 BCY variational mollifiers, Hilbert-space pair & Rudnick-Sarnak n=3 triple-correlation bounds, Dedekind ERH factorization, non-Abelian S_3 Langlands-Artin reciprocity, and Guth-Maynard zero-density cascades.",
+  "version": "6.0.0",
+  "description": "Zero-dependency executable verification suite for Levinson-Conrey, PRZZ K-piece, and d=2 BCY variational mollifiers, Hilbert-space pair & Rudnick-Sarnak n=3 triple-correlation bounds, Katz-Sarnak 1-level Dirichlet family density, Dedekind ERH factorization, non-Abelian S_3 Langlands-Artin reciprocity, and Guth-Maynard zero-density cascades.",
   "type": "module",
   "author": "macxman",
   "license": "MIT",
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "verify": "node scripts/run_all.mjs",
-    "test": "node --test src/core/przzMultipieceEngine.test.mjs src/core/bcyHigherDegreeEngine.test.mjs src/core/pairCorrelationHilbertEngine.test.mjs src/core/tripleCorrelationSimplexEngine.test.mjs && node scripts/run_all.mjs",
+    "test": "node --test src/core/przzMultipieceEngine.test.mjs src/core/bcyHigherDegreeEngine.test.mjs src/core/pairCorrelationHilbertEngine.test.mjs src/core/tripleCorrelationSimplexEngine.test.mjs src/core/katzSarnakDensityEngine.test.mjs && node scripts/run_all.mjs",
     "campaign1": "node src/campaign1_levinson_conrey_variational.mjs",
     "campaign2": "node src/campaign2_przz_multipiece_mollifier.mjs",
     "campaign3": "node src/campaign3_dedekind_erh_class_number.mjs",
@@ -19,7 +19,8 @@
     "campaign6": "node src/campaign6_przz_kpiece_optimization.mjs",
     "campaign7": "node src/campaign7_bcy_higher_degree_mollifier.mjs",
     "campaign8": "node src/campaign8_pair_correlation_hilbert_bounds.mjs",
-    "campaign9": "node src/campaign9_triple_correlation_simplex_wall.mjs"
+    "campaign9": "node src/campaign9_triple_correlation_simplex_wall.mjs",
+    "campaign10": "node src/campaign10_katz_sarnak_family_density_wall.mjs"
   },
   "keywords": [
     "riemann-zeta",
@@ -28,6 +29,9 @@
     "pair-correlation",
     "triple-correlation",
     "rudnick-sarnak",
+    "katz-sarnak",
+    "one-level-density",
+    "dirichlet-l-functions",
     "dedekind-zeta",
     "artin-l-function",
     "langlands-reciprocity",

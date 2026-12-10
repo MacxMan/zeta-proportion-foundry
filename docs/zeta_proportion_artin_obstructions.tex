@@ -22,7 +22,7 @@ We present a self-contained, zero-dependency computational verification foundry 
 \section{Introduction and Scientific Scope}
 Modern analytic number theory advances toward the Riemann Hypothesis (RH), Extended Riemann Hypothesis (ERH), and Artin's Holomorphicity Conjecture through four interlocking quantitative frontiers: (i) variational mollifier lower bounds on the critical-line zero proportion $\kappa$, (ii) Dedekind zeta factorization and class-number lower bounds, (iii) non-Abelian Langlands--Artin modularity, and (iv) zero-density bounds cascading into short-interval prime theorems. Crucially, each frontier possesses a sharp \emph{outer wall} explaining why current unconditional techniques cannot breach the full conjecture without genuinely new arithmetic input.
 
-Rather than asserting speculative heuristics, \texttt{zeta-proportion-foundry} packages every theorem, frozen statistical benchmark, and outer-wall obstruction into eight pure-JavaScript verification campaigns executing in $\sim 9\,\mathrm{s}$ on Node.js $\ge 18$ with zero external dependencies.
+Rather than asserting speculative heuristics, \texttt{zeta-proportion-foundry} packages every theorem, frozen statistical benchmark, and outer-wall obstruction into ten pure-JavaScript verification campaigns executing in $\sim 11\,\mathrm{s}$ on Node.js $\ge 18$ with zero external dependencies.
 
 \section{Campaign 1--2: Exact Variational Mollifiers and Double Saturation}
 
@@ -106,6 +106,12 @@ Under GUE pair correlation $K_{\mathrm{GUE}}(d) = \min(|d|, 1)$, piecewise-analy
 The 2D Fourier transform of the connected 3-point GUE cumulant $T_3^{\mathrm{GUE}}(u,v) = 2S(u)S(v)S(u-v)$ equals $\widehat{T}_3^{\mathrm{GUE}}(\alpha_1,\alpha_2) = 2\max(0, 1 - \max(|\alpha_1|,|\alpha_2|,|\alpha_1+\alpha_2|))$, supported identically on the unconditional Rudnick--Sarnak $L_1$-simplex $\mathcal{H}_1 = \{|\alpha_1|+|\alpha_2|+|\alpha_1+\alpha_2|\le 2\}$. Minimizing the strictly positive-definite 3-level spectral sum $S_3[|\Psi|^2]$ over $D_6$-invariant Hilbert kernels on $\frac{A}{2}\mathcal{H}_1$ yields $J_3^{\mathrm{GUE}}(1) = 2.166345$ ($3.280$ below Poisson $5.446109$, certifying $p_1+p_2 \ge 85.42\%$), improving monotonically to $97.34\%$ ($A=2$) and $99.05\%$ ($A=3$), while empirical evaluation on $114$ exact Riemann zeros gives $1.912364$. Conversely, for every $n \ge 2$, the $n(n-1)$ nearest Bragg satellites of the half-integer Alternative Hypothesis sit at $L_1$-norm $4$ strictly outside $\sum_{j=1}^n |\alpha_j| < 2$: at $n=3$, $Q_3^{\mathrm{AH}}(1) \equiv Q_3^{\mathrm{GUE}}(1)$ bit-for-bit ($\mathrm{AUC} = 0.5000$), splitting only past $A = 1$ ($\mathrm{AUC} = 1.0000$ at $A=2$, $p=0.0007$).
 \end{theorem}
 
+\section{Campaign 10: Katz--Sarnak 1-Level Family Density and the Family-Averaging Wall}
+
+\begin{theorem}[Hilbert-Space 1-Level Non-Vanishing, Arithmetic Dirichlet Families, and Individual-vs-Family Wall]
+For $G \in \{U, USp, O, SO(\mathrm{even}), SO(\mathrm{odd})\}$, exact Legendre--Galerkin minimization of $\Phi_G(\sigma)$ over non-negative kernels $\phi(x)=|h(x)|^2$ ($\phi(0)=1$, $\operatorname{supp}(\hat{\phi})\subseteq[-\sigma,\sigma]$) certifies $\Phi_U(\sigma)=1/\sigma$ (residual $1.11\times 10^{-16}$, non-vanishing $50.0\%$ at $\sigma=2$), lifts symplectic $USp$ central non-vanishing from $75.00\%$ ($\sigma=1$) to $94.273\%$ ($\sigma=2$, stationarity $4.44\times 10^{-16}$), and lifts $SO(\mathrm{even})$ from $25.00\%$ to $56.773\%$. Exact evaluation over $1{,}823$ quadratic Kronecker characters ($USp$) and $597$ primitive characters mod $599$ ($U$) matches finite-$Q$ Miller and Katz--Sarnak theory to $< 0.007$ ($\mathrm{AUC} = 1.0000$, $p=0.0007$). Conversely: (i) $Q_O(\sigma) \equiv Q_{SO(\mathrm{even})}(\sigma)$ bit-for-bit on $\sigma \le 1$ ($\mathrm{AUC} = 0.5000$), splitting only past $\sigma = 1$ ($\mathrm{AUC} = 1.0000$ at $\sigma=2$); and (ii) pushing support from $\sigma=0.5$ to $\sigma=2.0$ at $q=197$ amplifies the uncancelled prime-sum $L^1$ bound $13.27\times$ ($0.980 \to 13.009$), which full family orthogonality ($M=195$) cancels $345.8\times$ down to $0.0376$ ($8.21\times$ sharper than $M=1$)---explaining why family averages breach $\sigma = 1$ while individual $\zeta(s)$ remains locked at $A = 1$.
+\end{theorem}
+
 \section{Consolidated Frozen-Referee Verification Summary}
 \begin{table}[h]
 \centering
@@ -123,18 +129,21 @@ C6: PRZZ $K$-Piece & $\kappa = 0.4172959$, $\kappa^* = 0.4075193$ & $5.10\times 
 C7: BCY $d=2$ ($\mu_2$) & $\kappa = 0.4105121$, $\kappa^* = 0.4058029$, $\theta_2^{4.59}$ & $9.03\times 10^{-11}$ & $1.0000$ & $0.5000$ & $5.63$-dec.\ sat.\ \& $1.05\times 10^7$ $\kappa_2$ \\
 C8: Pair-Corr.\ Hilbert & $p_1(1) = 0.67250$, $p_1^{\mathrm{GUE}}(2) = 0.93228$ & $1.55\times 10^{-15}$ & $1.0000$ & $0.5000$ & $A=1$ AH \& $32.75\%$ dual wall \\
 C9: Rudnick--Sarnak $n=3$ & $J_3(1)=2.1663$, $p_1+p_2 \ge 85.4\% \to 99.1\%$ & $3.82\times 10^{-14}$ & $1.0000$ & $0.5000$ & $\sum|\alpha_j|<2$ $n$-level AH wall \\
+C10: Katz--Sarnak 1-Level & $USp$: $75\%\to 94.27\%$; $1{,}823$ $USp$ vs.\ $597$ $U$ & $4.44\times 10^{-16}$ & $1.0000$ & $0.5000$ & $O/SO_e$ $\sigma\le 1$ \& $345.8\times$ family wall \\
 \bottomrule
 \end{tabular}
-\caption{Summary of all nine campaigns under frozen referee hash \texttt{056deb3444e64dc9} ($9/9$ verified).}
+\caption{Summary of all ten campaigns under frozen referee hash \texttt{056deb3444e64dc9} ($10/10$ verified).}
 \end{table}
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{13}
 \bibitem{Levinson1974} N.~Levinson, \emph{More than one third of zeros of Riemann's zeta-function are on $\sigma=1/2$}, Adv.\ Math.\ \textbf{13} (1974), 383--436.
 \bibitem{Conrey1989} J.~B.~Conrey, \emph{More than two fifths of the zeros of the Riemann zeta function are on the critical line}, J.\ Reine Angew.\ Math.\ \textbf{399} (1989), 1--26.
 \bibitem{BCY2011} H.~M.~Bui, J.~B.~Conrey, and M.~P.~Young, \emph{More than $41\%$ of the zeros of the zeta function are on the critical line}, Acta Arith.\ \textbf{150} (2011), 35--64.
 \bibitem{PRZZ2019} K.~Pratt, N.~Robles, A.~Zaharescu, and D.~Zeindler, \emph{More than five-twelfths of the zeros of $\zeta$ are on the critical line}, Res.\ Math.\ Sci.\ \textbf{7} (2020), Art.\ 2.
 \bibitem{Montgomery1973} H.~L.~Montgomery, \emph{The pair correlation of zeros of the zeta function}, Proc.\ Symp.\ Pure Math.\ \textbf{24} (1973), 181--193.
 \bibitem{RudnickSarnak1996} Z.~Rudnick and P.~Sarnak, \emph{Zeros of principal $L$-functions and random matrix theory}, Duke Math.\ J.\ \textbf{81} (1996), 269--322.
+\bibitem{KatzSarnak1999} N.~M.~Katz and P.~Sarnak, \emph{Zeroes of zeta functions and symmetry}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{36} (1999), 1--26.
+\bibitem{ILS2000} H.~Iwaniec, W.~Luo, and P.~Sarnak, \emph{Low lying zeros of families of $L$-functions}, Publ.\ Math.\ IH\'ES \textbf{91} (2000), 55--131.
 \bibitem{FarmerGonekLee2013} D.~W.~Farmer, S.~M.~Gonek, and Y.~Lee, \emph{Pair correlation of the zeros of the derivative of the Riemann $\xi$-function}, J.\ London Math.\ Soc.\ \textbf{90} (2014), 241--269.
 \bibitem{BGSTB2025} S.~A.~C.~Baluyot, D.~A.~Goldston, A.~I.~Suriajaya, and C.~L.~Turnage-Butterbaugh, \emph{Pair correlation of zeros of the Riemann zeta function I: Proportions of simple zeros and critical zeros}, arXiv:2501.14545 (2025).
 \bibitem{Hecke1926} E.~Hecke, \emph{Zur Theorie der elliptischen Modulfunktionen}, Math.\ Ann.\ \textbf{97} (1926), 210--242.

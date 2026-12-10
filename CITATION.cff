@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this verification suite or preprint in your research, please cite it as below."
-title: "zeta-proportion-foundry: Variational Mollifier Obstructions, Dedekind ERH Superposition, Non-Abelian S_3 Langlands-Artin Reciprocity, and Zero-Density Prime-Gap Cascades"
+title: "zeta-proportion-foundry: Variational Mollifier Obstructions, Dedekind ERH Superposition, Non-Abelian S_3 Langlands-Artin Reciprocity, Zero-Density Prime-Gap Cascades, and Katz-Sarnak Family 1-Level Density Walls"
 type: software
 authors:
   - alias: macxman
-version: 5.0.0
+version: 6.0.0
 date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/MacxMan/zeta-proportion-foundry"
@@ -20,3 +20,5 @@ keywords:
   - Artin L-function
   - Langlands reciprocity
   - Guth-Maynard zero density
+  - Katz-Sarnak 1-level density
+  - Dirichlet L-function families
