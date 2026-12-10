@@ -1,0 +1,702 @@
+{
+  "repository": "zeta-proportion-foundry",
+  "author": "macxman",
+  "nodeVersion": "v22.23.5",
+  "refereeConfig": {
+    "suite": "zeta-proportion-foundry-v1",
+    "minMarginOverBaseline": 0.1,
+    "maxPVal": 0.005,
+    "nBoot": 2000,
+    "nPerm": 1500
+  },
+  "refereeHash": "056deb3444e64dc9",
+  "summary": {
+    "verifiedCount": 5,
+    "totalCampaigns": 5,
+    "allVerified": true,
+    "totalElapsedMs": 1351
+  },
+  "campaigns": [
+    {
+      "campaign": "Campaign 1 — Levinson-Conrey Exact Variational Mollifier & Kloosterman Barrier",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 241,
+      "verified": true,
+      "exactBenchmarks": {
+        "levinson1974Linear": {
+          "theta": 0.5,
+          "R": 1.3,
+          "kappa": 0.342735,
+          "cVal": 2.350068
+        },
+        "levinson1974ExactEL": {
+          "theta": 0.5,
+          "R": 1.292848,
+          "kappa": 0.348567,
+          "alpha": 0.870916
+        },
+        "conrey1989Q3": {
+          "theta": 0.571429,
+          "R": 1.307878,
+          "kappa": 0.407762
+        },
+        "conrey1989Q5": {
+          "theta": 0.571429,
+          "R": 1.310364,
+          "kappa": 0.407914,
+          "elVsPoly6Residual": 4.186e-14,
+          "boundaryResidual": 2.22e-16,
+          "iabHalfIdentityResidual": 4.441e-16
+        }
+      },
+      "refereeAudit": {
+        "variationalSurplus": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "matchedDegreeBaseline": {
+          "auc": 0.5,
+          "se": 0,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "matchedThetaBaseline": {
+          "auc": 0.5,
+          "se": 0.0652,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall": {
+        "name": "Kloosterman theta-Barrier & Cauchy-Schwarz Saturation Wall",
+        "monotoneTheta": true,
+        "conrey4over7Ceiling": 0.407914,
+        "theta5SaturationKappa": 0.64857,
+        "sweep": [
+          {
+            "theta": 0.3,
+            "R": 2.01425,
+            "cVal": 5.048447,
+            "kappa": 0.196186,
+            "alpha": 0.5847
+          },
+          {
+            "theta": 0.4,
+            "R": 1.92839,
+            "cVal": 3.923496,
+            "kappa": 0.291127,
+            "alpha": 0.76007
+          },
+          {
+            "theta": 0.5,
+            "R": 1.52407,
+            "cVal": 2.639607,
+            "kappa": 0.363132,
+            "alpha": 0.86796
+          },
+          {
+            "theta": 0.571429,
+            "R": 1.30788,
+            "cVal": 2.169671,
+            "kappa": 0.407762,
+            "alpha": 0.9541
+          },
+          {
+            "theta": 0.75,
+            "R": 0.99055,
+            "cVal": 1.646174,
+            "kappa": 0.496792,
+            "alpha": 1.2019
+          },
+          {
+            "theta": 1,
+            "R": 0.78322,
+            "cVal": 1.396492,
+            "kappa": 0.573602,
+            "alpha": 1.58278
+          },
+          {
+            "theta": 2,
+            "R": 0.63059,
+            "cVal": 1.250775,
+            "kappa": 0.645154,
+            "alpha": 3.16315
+          },
+          {
+            "theta": 5,
+            "R": 0.62482,
+            "cVal": 1.245555,
+            "kappa": 0.64857,
+            "alpha": 7.90804
+          }
+        ],
+        "diagnosis": "Deshouillers-Iwaniec Kloosterman bounds cap single-piece mollifier length at theta = 4/7 (locking kappa < 0.415). Even more starkly, because I_AB/theta = -1/2 identically and B(v) ~ theta, taking theta -> infinity saturates c_inf = 1/2 + sqrt(I_AA * J_BB) > 1 by Cauchy-Schwarz under Q(x)+Q(1-x)=1, trapping single-piece Levinson-Conrey strictly below 1 (at ~0.65 for 3-term Q) even at infinite mollifier length."
+      }
+    },
+    {
+      "campaign": "Campaign 2 — Hilbert-Matrix Convergence & Conrey Q-Polynomial Variational Ceiling",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 237,
+      "verified": true,
+      "exactPConvergence": {
+        "theta": 0.571429,
+        "exactEulerLagrangeKappa": 0.4079143795,
+        "degree6GapToExactEL": 4.186e-14,
+        "degreeLadder": [
+          {
+            "degree": 1,
+            "cVal": 2.1944792437,
+            "kappa": 0.4002089981,
+            "gapToExactEL": 0.007705,
+            "marginalGain": null,
+            "pCoeffs": [
+              1
+            ]
+          },
+          {
+            "degree": 2,
+            "cVal": 2.1739003431,
+            "kappa": 0.4073992304,
+            "gapToExactEL": 0.0005151,
+            "marginalGain": 0.00719,
+            "pCoeffs": [
+              0.791365,
+              0.208635
+            ]
+          },
+          {
+            "degree": 3,
+            "cVal": 2.1724352604,
+            "kappa": 0.4079137203,
+            "gapToExactEL": 6.592e-7,
+            "marginalGain": 0.0005145,
+            "pCoeffs": [
+              0.865632,
+              -0.014167,
+              0.148535
+            ]
+          },
+          {
+            "degree": 4,
+            "cVal": 2.1724334173,
+            "kappa": 0.4079143677,
+            "gapToExactEL": 1.177e-8,
+            "marginalGain": 6.475e-7,
+            "pCoeffs": [
+              0.862479,
+              0.00466,
+              0.117188,
+              0.015674
+            ]
+          },
+          {
+            "degree": 5,
+            "cVal": 2.1724333838,
+            "kappa": 0.4079143795,
+            "gapToExactEL": 5.347e-12,
+            "marginalGain": 1.177e-8,
+            "pCoeffs": [
+              0.862961,
+              -0.000147,
+              0.131597,
+              -0.001133,
+              0.006723
+            ]
+          },
+          {
+            "degree": 6,
+            "cVal": 2.1724333838,
+            "kappa": 0.4079143795,
+            "gapToExactEL": 4.186e-14,
+            "marginalGain": 5.305e-12,
+            "pCoeffs": [
+              0.862949,
+              0.000023,
+              0.130807,
+              0.000447,
+              0.005301,
+              0.000474
+            ]
+          }
+        ]
+      },
+      "exactQVariationalLift": {
+        "theta": 0.571429,
+        "levinsonLinearQKappa": 0.39897017,
+        "conreyQuinticQKappa": 0.40791438,
+        "totalQLiftDeltaKappa": 0.008944,
+        "qTailGainM3ToM5": 0.0001526,
+        "qLadder": [
+          {
+            "qTerms": 1,
+            "qDegree": 1,
+            "R": 1.158883,
+            "cVal": 2.0067631,
+            "kappa": 0.39897017,
+            "qOddCoeffs": [
+              0.5
+            ]
+          },
+          {
+            "qTerms": 2,
+            "qDegree": 3,
+            "R": 1.315442,
+            "cVal": 2.17972384,
+            "kappa": 0.407653,
+            "qOddCoeffs": [
+              0.600078,
+              -0.100078
+            ]
+          },
+          {
+            "qTerms": 3,
+            "qDegree": 5,
+            "R": 1.307878,
+            "cVal": 2.169671,
+            "kappa": 0.40776182,
+            "qOddCoeffs": [
+              0.599067,
+              -0.107536,
+              0.008469
+            ]
+          },
+          {
+            "qTerms": 4,
+            "qDegree": 7,
+            "R": 1.306241,
+            "cVal": 2.16730143,
+            "kappa": 0.40785579,
+            "qOddCoeffs": [
+              0.601397,
+              -0.107536,
+              -0.005362,
+              0.011501
+            ]
+          },
+          {
+            "qTerms": 5,
+            "qDegree": 9,
+            "R": 1.310364,
+            "cVal": 2.17243338,
+            "kappa": 0.40791438,
+            "qOddCoeffs": [
+              0.604433,
+              -0.11158,
+              -0.003898,
+              0.002432,
+              0.008613
+            ]
+          }
+        ]
+      },
+      "refereeAudit": {
+        "conreyQVariationalKappa": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "matchedDegreeBaseline": {
+          "auc": 0.5,
+          "se": 0.0629,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "matchedShiftRBaseline": {
+          "auc": 0.5,
+          "se": 0.0655,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall": {
+        "name": "Double Polynomial-Degree Diminishing-Returns Ceiling",
+        "gainPDeg1To2": 0.00719,
+        "gainPDeg5To6": 5.305e-12,
+        "pCollapseOrdersOfMagnitude": 9.13,
+        "qTailGainM3ToM5": 0.0001526,
+        "literatureBenchmarks": {
+          "conrey1989SinglePiece": 0.4088,
+          "feng2012TwoPiece": 0.4128,
+          "przz2019MultiPiece": 0.417293
+        },
+        "diagnosis": "Raising single-piece P-degree from d=5 to d=6 adds < 1e-11 (> 9 orders of magnitude collapse), and extending Q from degree 5 to degree 9 adds < 2e-4, proving single-piece polynomials saturate hard below 0.41 at theta = 4/7; surpassing 0.41 requires multi-piece convolution mollifiers (Feng 0.4128, PRZZ 0.4173)."
+      }
+    },
+    {
+      "campaign": "Campaign 3 — Dedekind ERH Factorization, Class Number & Siegel-Brauer Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 463,
+      "verified": true,
+      "analyticClassNumberFormula": {
+        "fieldsVerified": 8,
+        "maxAbsError": 4.441e-16,
+        "eulerFactorChecks": "760/760",
+        "fields": [
+          {
+            "field": "Q(sqrt(-3))",
+            "D": -3,
+            "L1Exact": 0.604599788078,
+            "acnfTheory": 0.604599788078,
+            "absError": 0,
+            "splittingCountsP500": {
+              "split": 45,
+              "inert": 49,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(i)",
+            "D": -4,
+            "L1Exact": 0.785398163397,
+            "acnfTheory": 0.785398163397,
+            "absError": 0,
+            "splittingCountsP500": {
+              "split": 44,
+              "inert": 50,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(-7))",
+            "D": -7,
+            "L1Exact": 1.187410411724,
+            "acnfTheory": 1.187410411724,
+            "absError": 2.22e-16,
+            "splittingCountsP500": {
+              "split": 46,
+              "inert": 48,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(-2))",
+            "D": -8,
+            "L1Exact": 1.11072073454,
+            "acnfTheory": 1.11072073454,
+            "absError": 0,
+            "splittingCountsP500": {
+              "split": 45,
+              "inert": 49,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(-11))",
+            "D": -11,
+            "L1Exact": 0.947225825099,
+            "acnfTheory": 0.947225825099,
+            "absError": 1.11e-16,
+            "splittingCountsP500": {
+              "split": 46,
+              "inert": 48,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(5))",
+            "D": 5,
+            "L1Exact": 0.430408940964,
+            "acnfTheory": 0.430408940964,
+            "absError": 1.11e-16,
+            "splittingCountsP500": {
+              "split": 45,
+              "inert": 49,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(2))",
+            "D": 8,
+            "L1Exact": 0.62322524014,
+            "acnfTheory": 0.62322524014,
+            "absError": 1.11e-16,
+            "splittingCountsP500": {
+              "split": 45,
+              "inert": 49,
+              "ramified": 1
+            }
+          },
+          {
+            "field": "Q(sqrt(13))",
+            "D": 13,
+            "L1Exact": 0.662735391072,
+            "acnfTheory": 0.662735391072,
+            "absError": 4.441e-16,
+            "splittingCountsP500": {
+              "split": 42,
+              "inert": 52,
+              "ramified": 1
+            }
+          }
+        ]
+      },
+      "dedekindZeroSuperposition": {
+        "counts": {
+          "zeta": 102,
+          "L_chi_minus3": 143,
+          "L_chi_minus4": 154,
+          "dedekind_Qsqrt3": 245,
+          "dedekind_Qi": 256
+        },
+        "meanSpacingRatioR": {
+          "primitiveZeta": 0.6089,
+          "primitiveChi3": 0.6652,
+          "primitiveChi4": 0.6379,
+          "compositeQsqrt3": 0.4451,
+          "compositeQi": 0.4395
+        }
+      },
+      "refereeAudit": {
+        "windowsPerClass": 56,
+        "spacingRatioR": {
+          "auc": 0.9997,
+          "se": 0.0005,
+          "zVsNull": 952.4,
+          "pVal": 0.0007
+        },
+        "matchedUnitSpacingBaseline": {
+          "auc": 0.5,
+          "se": 0,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.4997
+      },
+      "outerWall": {
+        "name": "Siegel-Brauer Ineffective Class-Number Wall",
+        "fundamentalDiscriminantsScanned": 122,
+        "maxClassNumberIntegerResidual": 3.553e-15,
+        "deepestMinimumInRange": {
+          "D": -163,
+          "h": 1,
+          "L1": 0.24606853,
+          "note": "Heegner terminal discriminant D = -163 achieves h = 1 with minimal L(1, chi_-163) = pi / sqrt(163)!"
+        },
+        "peakMaximumInRange": {
+          "D": -311,
+          "h": 19,
+          "L1": 3.38472414
+        },
+        "dynamicSpreadRatio": 13.755,
+        "littlewoodERHReferenceAt163": 0.283647,
+        "diagnosis": "All 122 negative fundamental discriminants in [-400, -3] certify integer class numbers to < 1e-11, yet proving an effective lower bound L(1, chi_D) >> |D|^{-eps} remains blocked by the hypothetical Landau-Siegel zero (Siegel's theorem is non-effective without ERH)."
+      }
+    },
+    {
+      "campaign": "Campaign 4 — Non-Abelian S_3 Artin Reciprocity, Chebotarev & Brauer Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 202,
+      "verified": true,
+      "langlandsReciprocity": {
+        "primeRange": "5 <= p <= 5000",
+        "exactFrobeniusModularMatches": "667/667",
+        "heckePrimeSquareMatches": "17/17",
+        "eulerCubicReciprocityMatches": "330/330",
+        "samplePrimes": [
+          {
+            "p": 5,
+            "artinTrace": 0,
+            "modularCoeffF27": 0,
+            "conjClass": "transposition"
+          },
+          {
+            "p": 7,
+            "artinTrace": -1,
+            "modularCoeffF27": -1,
+            "conjClass": "3-cycle"
+          },
+          {
+            "p": 11,
+            "artinTrace": 0,
+            "modularCoeffF27": 0,
+            "conjClass": "transposition"
+          },
+          {
+            "p": 13,
+            "artinTrace": -1,
+            "modularCoeffF27": -1,
+            "conjClass": "3-cycle"
+          },
+          {
+            "p": 19,
+            "artinTrace": -1,
+            "modularCoeffF27": -1,
+            "conjClass": "3-cycle"
+          },
+          {
+            "p": 31,
+            "artinTrace": 2,
+            "modularCoeffF27": 2,
+            "conjClass": "identity"
+          },
+          {
+            "p": 43,
+            "artinTrace": 2,
+            "modularCoeffF27": 2,
+            "conjClass": "identity"
+          }
+        ]
+      },
+      "chebotarevDensity": {
+        "primesAudited": 5131,
+        "identityFreq": {
+          "empirical": 0.16585,
+          "exact": 0.16667
+        },
+        "threeCycleFreq": {
+          "empirical": 0.33229,
+          "exact": 0.33333
+        },
+        "transpositionFreq": {
+          "empirical": 0.50185,
+          "exact": 0.5
+        },
+        "maxAbsError": 0.00185
+      },
+      "refereeAudit": {
+        "fourthFrobeniusMoment": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "secondMomentBaseline": {
+          "auc": 0.425,
+          "se": 0.0744,
+          "zVsNull": -1.01,
+          "pVal": 0.2225
+        },
+        "matchedWindowLengthBaseline": {
+          "auc": 0.5,
+          "se": 0,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall": {
+        "name": "Brauer Virtual-Character Pole-Cancellation Wall (A_5 Icosahedral)",
+        "group": "A_5 (non-solvable icosahedral simple group, |A_5| = 60)",
+        "characterTableOrthoResidual": 5.921e-17,
+        "minProperSubgroupIndex": 5,
+        "degreeOfChi3": 3,
+        "positiveConeImpossibleProof": "Every proper subgroup H < A_5 has index [A_5 : H] >= 5, and A_5 = [A_5, A_5] has only the trivial 1D character; thus every non-trivial induced monomial character has degree >= 5 > 3 = deg(chi_3).",
+        "explicitBrauerVirtualIdentity": "chi_3 = +1*Ind_{C_5}^{A_5}(zeta_5) + 1*1_{A_5} - 1*Ind_{A_4}^{A_5}(1) - 1*Ind_{A_4}^{A_5}(omega)",
+        "negativeWeightSum": -2,
+        "brauerIdentityResidual": 0,
+        "poleObstruction": "L(s, chi_3) = [L(s, zeta_5) * zeta(s)] / [L(s, 1_{A_4}) * L(s, omega_{A_4})] has nontrivial denominator L-factors whose zeros could create poles unless cancelled by deep Langlands icosahedral modularity."
+      }
+    },
+    {
+      "campaign": "Campaign 5 — Zero-Density Cascade (Guth-Maynard 2024) & Density-Hypothesis Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "elapsedMs": 201,
+      "verified": true,
+      "zeroDensityCascade": {
+        "huxley1972": {
+          "exactA": 2.4,
+          "numericSupA": 2.4,
+          "argMaxSigma": 0.75,
+          "shortIntervalTheta": 0.583333,
+          "residual": 1.92e-8
+        },
+        "guthMaynard2024": {
+          "exactA": 2.307692,
+          "numericSupA": 2.307675,
+          "argMaxSigma": 0.7,
+          "crossoverIdentityResidual": 0,
+          "shortIntervalTheta": 0.566667,
+          "improvementOverHuxleyDeltaTheta": 0.016667,
+          "residual": 0.00001773
+        },
+        "densityHypothesis": {
+          "exactA": 2,
+          "shortIntervalTheta": 0.5
+        }
+      },
+      "primeSieveShortIntervals": {
+        "sieveLimit": 1200000,
+        "totalPrimesUpToLimit": 92938,
+        "scales": [
+          {
+            "scale": "Huxley (theta = 7/12)",
+            "theta": 0.583333,
+            "intervalLengthH": 2776,
+            "windowsAudited": 60,
+            "minPrimesInWindow": 185,
+            "meanPntRatio": 0.99919,
+            "stdPntRatio": 0.03538
+          },
+          {
+            "scale": "Guth-Maynard (theta = 17/30)",
+            "theta": 0.566667,
+            "intervalLengthH": 2213,
+            "windowsAudited": 60,
+            "minPrimesInWindow": 146,
+            "meanPntRatio": 1.00066,
+            "stdPntRatio": 0.04501
+          },
+          {
+            "scale": "Density Hypothesis (theta = 1/2)",
+            "theta": 0.5,
+            "intervalLengthH": 894,
+            "windowsAudited": 60,
+            "minPrimesInWindow": 57,
+            "meanPntRatio": 0.99673,
+            "stdPntRatio": 0.07436
+          }
+        ]
+      },
+      "refereeAudit": {
+        "guthMaynardIntervalLength": 1880,
+        "blocksPerClass": 40,
+        "fanoDispersionControl": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "matchedMeanCountBaseline": {
+          "auc": 0.5,
+          "se": 0.0652,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall": {
+        "name": "Density-Hypothesis theta = 1/2 Ceiling Wall",
+        "ladder": [
+          {
+            "milestone": "Ingham (1940) global",
+            "A": 3,
+            "theta": 0.666667
+          },
+          {
+            "milestone": "Huxley (1972)",
+            "A": 2.4,
+            "theta": 0.583333
+          },
+          {
+            "milestone": "Guth-Maynard (2024)",
+            "A": 2.307692,
+            "theta": 0.566667
+          },
+          {
+            "milestone": "Density Hypothesis (unproven)",
+            "A": 2,
+            "theta": 0.5
+          }
+        ],
+        "dhToCramerGapAt1e12": 1309.8,
+        "dhToCramerGapAt1e18": 582134.9,
+        "diagnosis": "Even the full unproven Density Hypothesis (A = 2) caps zero-density short-interval theorems strictly at theta = 1 - 1/A = 1/2, leaving an unbounded factor x^{1/2}/(ln x)^2 -> infinity above Cramer's (ln x)^2 prime-gap scale without full RH + pair correlation."
+      }
+    }
+  ]
+}

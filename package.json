@@ -1,0 +1,31 @@
+{
+  "name": "zeta-proportion-foundry",
+  "version": "1.0.0",
+  "description": "Zero-dependency executable verification suite for Levinson-Conrey critical-line zero proportions, Dedekind ERH factorization, non-Abelian S_3 Langlands-Artin reciprocity, and Guth-Maynard zero-density prime-gap cascades.",
+  "type": "module",
+  "author": "macxman",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/run_all.mjs",
+    "test": "node scripts/run_all.mjs",
+    "campaign1": "node src/campaign1_levinson_conrey_variational.mjs",
+    "campaign2": "node src/campaign2_przz_multipiece_mollifier.mjs",
+    "campaign3": "node src/campaign3_dedekind_erh_class_number.mjs",
+    "campaign4": "node src/campaign4_nonabelian_artin_s3_langlands.mjs",
+    "campaign5": "node src/campaign5_zero_density_and_prime_gap_cascade.mjs"
+  },
+  "keywords": [
+    "riemann-zeta",
+    "levinson-conrey",
+    "mollifier",
+    "dedekind-zeta",
+    "artin-l-function",
+    "langlands-reciprocity",
+    "zero-density",
+    "guth-maynard",
+    "analytic-number-theory"
+  ]
+}
