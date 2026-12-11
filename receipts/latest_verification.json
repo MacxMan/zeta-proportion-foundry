@@ -11,16 +11,16 @@
   },
   "refereeHash": "056deb3444e64dc9",
   "summary": {
-    "verifiedCount": 9,
-    "totalCampaigns": 9,
+    "verifiedCount": 10,
+    "totalCampaigns": 10,
     "allVerified": true,
-    "totalElapsedMs": 9328
+    "totalElapsedMs": 12005
   },
   "campaigns": [
     {
       "campaign": "Campaign 1 — Levinson-Conrey Exact Variational Mollifier & Kloosterman Barrier",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 245,
+      "elapsedMs": 279,
       "verified": true,
       "exactBenchmarks": {
         "levinson1974Linear": {
@@ -139,7 +139,7 @@
     {
       "campaign": "Campaign 2 — Hilbert-Matrix Convergence & Conrey Q-Polynomial Variational Ceiling",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 221,
+      "elapsedMs": 261,
       "verified": true,
       "exactPConvergence": {
         "theta": 0.571429,
@@ -330,7 +330,7 @@
     {
       "campaign": "Campaign 3 — Dedekind ERH Factorization, Class Number & Siegel-Brauer Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 422,
+      "elapsedMs": 453,
       "verified": true,
       "analyticClassNumberFormula": {
         "fieldsVerified": 8,
@@ -490,7 +490,7 @@
     {
       "campaign": "Campaign 4 — Non-Abelian S_3 Artin Reciprocity, Chebotarev & Brauer Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 191,
+      "elapsedMs": 194,
       "verified": true,
       "langlandsReciprocity": {
         "primeRange": "5 <= p <= 5000",
@@ -595,7 +595,7 @@
     {
       "campaign": "Campaign 5 — Zero-Density Cascade (Guth-Maynard 2024) & Density-Hypothesis Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 208,
+      "elapsedMs": 209,
       "verified": true,
       "zeroDensityCascade": {
         "huxley1972": {
@@ -701,7 +701,7 @@
     {
       "campaign": "Campaign 6 — Exact K-Piece PRZZ Variational Optimization & d=1 Hessian Saturation Wall",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 767,
+      "elapsedMs": 743,
       "verified": true,
       "exactLiteratureCertifications": {
         "feng2012Theorem1": {
@@ -891,7 +891,7 @@
       "verified": true,
       "status": "VERIFIED",
       "refereeHash": "056deb3444e64dc9",
-      "elapsedMs": 6230,
+      "elapsedMs": 8411,
       "bcy2011ExactReproduction": {
         "criticalLineKappa": 0.410512144,
         "publishedTarget": 0.4105,
@@ -1089,7 +1089,7 @@
       "campaign": "Campaign 8 — Exact Hilbert-Space Pair-Correlation Bounds (67.25% -> 93.23%) & A=1 Fourier-Support Wall",
       "refereeHash": "056deb3444e64dc9",
       "verified": true,
-      "elapsedMs": 187,
+      "elapsedMs": 201,
       "exactHilbertTheorem": {
         "fejerBoundAtA1": 0.6666666667,
         "montgomeryTaylorBoundAtA1": 0.6725007037,
@@ -1303,7 +1303,7 @@
       "campaign": "Campaign 9 — Exact Rudnick-Sarnak n=3 Triple-Correlation Bounds & L_1-Simplex AH Wall",
       "refereeHash": "056deb3444e64dc9",
       "verified": true,
-      "elapsedMs": 847,
+      "elapsedMs": 808,
       "exactHexagonalCumulantAndParseval": {
         "poissonConstA1Exact49Over9": 5.444444444444,
         "poissonConstA1Computed": 5.444444444444,
@@ -1475,6 +1475,244 @@
           }
         ],
         "diagnosis": "Even at n=3 triple correlation, the 2D half-integer Alternative Hypothesis agrees bit-for-bit with GUE everywhere inside the unconditional Rudnick-Sarnak L_1-simplex |a1|+|a2|+|a3| <= 2 (matrix diff = 0, AUC = 0.5000), because all 6 nearest Bragg satellite hexagons at (+-2, 0), (0, +-2), (+-2, -+2) sit strictly outside H_1. Crossing past A = 1 immediately splits AH from GUE (AUC = 1.0000 at A = 2.0), proving that no finite correlation order n inside sum |alpha_j| < 2 can eliminate the Alternative Hypothesis."
+      }
+    },
+    {
+      "campaign": "Campaign 10 — Katz-Sarnak 1-Level Family Density, Non-Vanishing (sigma <= 2) & Family-Averaging Wall",
+      "refereeHash": "056deb3444e64dc9",
+      "verified": true,
+      "elapsedMs": 430,
+      "katzSarnakParsevalCertificates": {
+        "maxRealVsFourierDiff": 0.00007164,
+        "groups": [
+          {
+            "group": "U",
+            "fejerAtSigma1": 1,
+            "fejerAtSigma2": 0.5,
+            "maxRealVsFourierDiff": 0.0000694
+          },
+          {
+            "group": "USp",
+            "fejerAtSigma1": 0.5,
+            "fejerAtSigma2": 0.125,
+            "maxRealVsFourierDiff": 0.00007164
+          },
+          {
+            "group": "O",
+            "fejerAtSigma1": 1.5,
+            "fejerAtSigma2": 1,
+            "maxRealVsFourierDiff": 0.0000694
+          },
+          {
+            "group": "SO_even",
+            "fejerAtSigma1": 1.5,
+            "fejerAtSigma2": 0.875,
+            "maxRealVsFourierDiff": 0.00006717
+          },
+          {
+            "group": "SO_odd",
+            "fejerAtSigma1": 1.5,
+            "fejerAtSigma2": 1.125,
+            "maxRealVsFourierDiff": 0.00007164
+          }
+        ]
+      },
+      "hilbertVariationalNonVanishing": {
+        "maxStationarityResidual": 4.441e-16,
+        "maxUnitaryClosedFormError": 1.11e-16,
+        "uspNonVanishingAtSigma1": 0.75,
+        "uspNonVanishingAtSigma2": 0.942729,
+        "uNonVanishingAtSigma2": 0.5,
+        "soEvenNonVanishingAtSigma2": 0.567727,
+        "sweepTable": [
+          {
+            "sigma": 0.8,
+            "phiU": 1.25,
+            "nonVanishU": 0,
+            "phiUSpFejer": 0.75,
+            "phiUSpOptimal": 0.75,
+            "nonVanishUSp": 0.625,
+            "phiSOEvenOptimal": 1.75,
+            "nonVanishSOEven": 0.125,
+            "phiOOptimal": 1.75,
+            "oMinusSOEvenSplit": 0
+          },
+          {
+            "sigma": 1,
+            "phiU": 1,
+            "nonVanishU": 0,
+            "phiUSpFejer": 0.5,
+            "phiUSpOptimal": 0.5,
+            "nonVanishUSp": 0.75,
+            "phiSOEvenOptimal": 1.5,
+            "nonVanishSOEven": 0.25,
+            "phiOOptimal": 1.5,
+            "oMinusSOEvenSplit": 0
+          },
+          {
+            "sigma": 1.5,
+            "phiU": 0.666667,
+            "nonVanishU": 0.333333,
+            "phiUSpFejer": 0.222222,
+            "phiUSpOptimal": 0.217862,
+            "nonVanishUSp": 0.891069,
+            "phiSOEvenOptimal": 1.106169,
+            "nonVanishSOEven": 0.446915,
+            "phiOOptimal": 1.166667,
+            "oMinusSOEvenSplit": 0.060497
+          },
+          {
+            "sigma": 2,
+            "phiU": 0.5,
+            "nonVanishU": 0.5,
+            "phiUSpFejer": 0.125,
+            "phiUSpOptimal": 0.114542,
+            "nonVanishUSp": 0.942729,
+            "phiSOEvenOptimal": 0.864545,
+            "nonVanishSOEven": 0.567727,
+            "phiOOptimal": 1,
+            "oMinusSOEvenSplit": 0.135455
+          },
+          {
+            "sigma": 3,
+            "phiU": 0.333333,
+            "nonVanishU": 0.666667,
+            "phiUSpFejer": 0.055556,
+            "phiUSpOptimal": 0.043044,
+            "nonVanishUSp": 0.978478,
+            "phiSOEvenOptimal": 0.603632,
+            "nonVanishSOEven": 0.698184,
+            "phiOOptimal": 0.833333,
+            "oMinusSOEvenSplit": 0.229702
+          }
+        ]
+      },
+      "arithmeticDirichletFamilies": {
+        "quadraticUSpFamily": {
+          "discriminantRange": [
+            1500,
+            4500
+          ],
+          "familySize": 1823,
+          "empiricalMean": 0.714853,
+          "finiteQMillerDiagonalPrediction": 0.709036,
+          "absErrorVsFiniteQ": 0.005817,
+          "asymptoticKatzSarnakLimit": 0.5
+        },
+        "primitiveUnitaryUFamily": {
+          "primeModulusQ": 599,
+          "familySize": 597,
+          "empiricalMean": 1.006304,
+          "asymptoticKatzSarnakLimit": 1,
+          "absErrorVsKatzSarnak": 0.006304
+        },
+        "unitaryMinusSymplecticGap": 0.29145
+      },
+      "frozenReferee": {
+        "arithmeticUSpVsUClassification": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "baselineMatchedConductor": {
+          "auc": 0.5,
+          "se": 0.0867,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "marginOverBaseline": 0.5
+      },
+      "outerWall10": {
+        "name": "Dual Support-Ceiling (O vs. SO_even at sigma <= 1) & Individual-vs-Family Averaging Variance Wall",
+        "sigma1OvsSOMatrixDiff": 0,
+        "sigma2OvsSOSplit": 0.135455,
+        "oVsSO_BlindAtSigma1": {
+          "auc": 0.5,
+          "se": 0.0861,
+          "zVsNull": 0,
+          "pVal": 1
+        },
+        "oVsSO_SplitAtSigma2": {
+          "auc": 1,
+          "se": 0,
+          "zVsNull": 500000,
+          "pVal": 0.0007
+        },
+        "uncancelledL1ExplosionFactor05to20": 13.27,
+        "characterOrthogonalityCancellationFactorAtSigma2": 345.8,
+        "fullFamilyVsSingleCharacterRmsGainAtSigma2": 8.21,
+        "familyAveragingVarianceTable": [
+          {
+            "q": 197,
+            "sigma": 0.5,
+            "maxPrimePower": 14,
+            "primesInSupport": 6,
+            "uncancelledSingleObjectL1Bound": 0.98,
+            "katzSarnakLimit": 2,
+            "fullFamilyMean": 2.006106,
+            "fullFamilyError": 0.006106,
+            "rmsErrorByFamilySize": {
+              "M=1": 0.33855,
+              "M=4": 0.26425,
+              "M=16": 0.19823,
+              "M=64": 0.11996,
+              "M_full=195": 0.00611
+            }
+          },
+          {
+            "q": 197,
+            "sigma": 1,
+            "maxPrimePower": 197,
+            "primesInSupport": 45,
+            "uncancelledSingleObjectL1Bound": 2.32,
+            "katzSarnakLimit": 1,
+            "fullFamilyMean": 1.014039,
+            "fullFamilyError": 0.014039,
+            "rmsErrorByFamilySize": {
+              "M=1": 0.34541,
+              "M=4": 0.20123,
+              "M=16": 0.11632,
+              "M=64": 0.06715,
+              "M_full=195": 0.01404
+            }
+          },
+          {
+            "q": 197,
+            "sigma": 1.5,
+            "maxPrimePower": 2765,
+            "primesInSupport": 402,
+            "uncancelledSingleObjectL1Bound": 5.404,
+            "katzSarnakLimit": 0.666667,
+            "fullFamilyMean": 0.696765,
+            "fullFamilyError": 0.030098,
+            "rmsErrorByFamilySize": {
+              "M=1": 0.32892,
+              "M=4": 0.18394,
+              "M=16": 0.10242,
+              "M=64": 0.07538,
+              "M_full=195": 0.0301
+            }
+          },
+          {
+            "q": 197,
+            "sigma": 2,
+            "maxPrimePower": 38809,
+            "primesInSupport": 4089,
+            "uncancelledSingleObjectL1Bound": 13.009,
+            "katzSarnakLimit": 0.5,
+            "fullFamilyMean": 0.537615,
+            "fullFamilyError": 0.037615,
+            "rmsErrorByFamilySize": {
+              "M=1": 0.30874,
+              "M=4": 0.18317,
+              "M=16": 0.09663,
+              "M=64": 0.08004,
+              "M_full=195": 0.03762
+            }
+          }
+        ],
+        "diagnosis": "Part 10A (Support Ceiling): Orthogonal O and SO(even) 1-level density matrices are bit-exact identical everywhere on sigma <= 1 (diff = 0, AUC = 0.5000) and split sharply once family averaging pushes support to sigma = 2 (diff = 0.1355, AUC = 1.0000). Part 10B (Individual-vs-Family Wall): Pushing support past sigma = 1 to sigma = 2 causes the uncancelled single-object prime-sum L1 bound to explode 13.3x (0.98 -> 13.01, 26x the signal). Character orthogonality across the full family (M = 195) cancels this 345.8x down to 0.0376 (breaking the A=1 wall for families), whereas a single L-function (M = 1, e.g. zeta(s)) loses orthogonality and remains locked at the A = 1 wall of Campaigns 8-9."
       }
     }
   ]
